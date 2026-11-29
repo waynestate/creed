@@ -152,7 +152,7 @@ final class PolicyStateTest extends TestCase
     #[Test]
     public function toolMinimumComposerFromBundledPolicy(): void
     {
-        self::assertSame('2.8.0', Policy::bundled()->toolMinimum('composer'));
+        self::assertSame('2.11.0', Policy::bundled()->toolMinimum('composer'));
     }
 
     #[Test]

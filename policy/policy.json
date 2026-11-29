@@ -235,7 +235,7 @@
     },
     "tools": {
         "composer": {
-            "minimum": "2.8.0",
+            "minimum": "2.11.0",
             "cooldown": {
                 "period": "3 days",
                 "ignore": [

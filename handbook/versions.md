@@ -80,13 +80,15 @@ warns and an EOL line fails. `engines.node` and an odd major warn.
 
 ## Tool minimums
 
-The `tools` block sets a minimum version for a developer tool. Each key is a
-tool name, each value a `minimum` version. Today it holds Composer at 2.8.0.
+The `tools` block sets a minimum version for a developer tool. Each key
+is a tool name, each value a `minimum` version. Today it holds Composer
+at 2.11.0.
 
-Composer 2.8.0 is the first release with the explicit `composer audit
---abandoned` flag, so a tool can pick its own abandoned-package behavior
-instead of inheriting the `fail` default (changelog:
-https://getcomposer.org/changelog/2.8.0).
+Composer 2.11.0 is the start of the oldest line upstream still supports: 2.8
+reached end of life on 2025-11-13 and 2.10 on 2026-10-29
+(https://endoflife.date/composer). The minimum follows that window, and the
+policy robot refuses a refresh while the minimum sits on a line past its end
+of life.
 
 PROCTOR will check a developer's Composer against this minimum and fail fast
 below it. PROCTOR check: `composer-version`. The minimum is a floor, not a
