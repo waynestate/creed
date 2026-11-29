@@ -54,6 +54,8 @@ final class PolicyBotRunTest extends TestCase
         [$exit, $out] = $this->capture($bot, static fn(PolicyBot $b): int => $b->run());
 
         self::assertSame(0, $exit, $out);
+        // The plan lists the allowlist files that exist in the fixture
+        // repository; the git add below stages the whole allowlist.
         self::assertStringContainsString("changes written; the commit plan:\n  policy/policy.json\n  policy/sources.json\n  site/index.html\n", $out);
         self::assertStringContainsString('running the gate: composer ci', $out);
         // No merge request on a green gate, so no title or body either.
@@ -62,7 +64,10 @@ final class PolicyBotRunTest extends TestCase
 
         $git = $this->gitCalls($runner);
         self::assertArrayNotHasKey('checkout', $git);
-        self::assertSame(['add', 'policy/policy.json', 'policy/sources.json', 'site/index.html'], $git['add']);
+        self::assertSame(
+            ['add', 'policy/policy.json', 'policy/sources.json', 'site/index.html', 'site/index.md', 'site/llms-full.txt', 'site/docs', 'docs/changelog.md'],
+            $git['add'],
+        );
         self::assertSame(
             ['-c', 'user.name=CREED policy bot', '-c', 'user.email=policy-bot@noreply.invalid', 'commit', '-m', 'policy: refresh from upstream sources'],
             $git['commit'],
@@ -82,7 +87,7 @@ final class PolicyBotRunTest extends TestCase
     }
 
     #[Test]
-    public function runsTheFrontVersionsGeneratorBeforeStaging(): void
+    public function runsTheGeneratorsInOrderBeforeStaging(): void
     {
         $this->ciEnvironment();
         [$bot, $runner] = $this->makeBot([3], [$this->report(changes: [$this->changeItem()])]);
@@ -91,13 +96,19 @@ final class PolicyBotRunTest extends TestCase
         [$exit, $out] = $this->capture($bot, static fn(PolicyBot $b): int => $b->run());
 
         self::assertSame(0, $exit, $out);
+        // The generators run in the composer ci order (Table 2-1, docs
+        // site, Markdown twins) and all of them before git add.
         $frontAt = $this->callIndex($runner, PHP_BINARY, $this->repoRoot . '/bin/front-versions.php');
+        $docsAt = $this->callIndex($runner, PHP_BINARY, $this->repoRoot . '/bin/docs-site.php');
+        $agentAt = $this->callIndex($runner, PHP_BINARY, $this->repoRoot . '/bin/agent-ready.php');
         $addAt = $this->callIndex($runner, 'git', 'add');
-        self::assertLessThan($addAt, $frontAt, $out);
+        self::assertLessThan($docsAt, $frontAt, $out);
+        self::assertLessThan($agentAt, $docsAt, $out);
+        self::assertLessThan($addAt, $agentAt, $out);
     }
 
     #[Test]
-    public function stagesTheFrontPageWithThePolicyData(): void
+    public function stagesTheGeneratedPagesWithThePolicyData(): void
     {
         $this->ciEnvironment();
         [$bot, $runner] = $this->makeBot([3], [$this->report(changes: [$this->changeItem()])]);
@@ -106,9 +117,25 @@ final class PolicyBotRunTest extends TestCase
         [$exit, $out] = $this->capture($bot, static fn(PolicyBot $b): int => $b->run());
 
         self::assertSame(0, $exit, $out);
-        self::assertStringContainsString("changes written; the commit plan:\n  policy/policy.json\n  policy/sources.json\n  site/index.html\n", $out);
         $git = $this->gitCalls($runner);
-        self::assertSame(['add', 'policy/policy.json', 'policy/sources.json', 'site/index.html'], $git['add']);
+        $add = $git['add'];
+        self::assertContains('site/index.md', $add);
+        self::assertContains('site/llms-full.txt', $add);
+    }
+
+    #[Test]
+    public function stopsWhenTheAgentReadyGeneratorFails(): void
+    {
+        $this->ciEnvironment();
+        [$bot, $runner] = $this->makeBot([3], [$this->report(changes: [$this->changeItem()])]);
+        $runner->agentReady = ['status' => 1, 'stdout' => '', 'stderr' => ''];
+
+        [$exit, $out] = $this->capture($bot, static fn(PolicyBot $b): int => $b->run());
+
+        self::assertSame(1, $exit, $out);
+        self::assertStringContainsString('bin/agent-ready.php failed (exit 1); the robot stops here', $out);
+        // The stop happens before git add, so no git call was made at all.
+        self::assertSame([], $this->gitCalls($runner));
     }
 
     #[Test]
@@ -121,7 +148,7 @@ final class PolicyBotRunTest extends TestCase
         [$exit, $out] = $this->capture($bot, static fn(PolicyBot $b): int => $b->run());
 
         self::assertSame(1, $exit, $out);
-        self::assertStringContainsString('front-versions failed (exit 1); the robot stops here', $out);
+        self::assertStringContainsString('bin/front-versions.php failed (exit 1); the robot stops here', $out);
         // The stop happens before git add, so no git call was made at all.
         self::assertSame([], $this->gitCalls($runner));
     }

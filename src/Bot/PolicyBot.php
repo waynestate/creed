@@ -25,10 +25,14 @@ use stdClass;
  *                was written (often nothing) and runs the gate the same way
  *        exit 1  a hard failure: the robot stops with exit 1
  *
- * Before it stages anything, the robot rewrites the front page's Table
- * 2-1 (site/index.html) from the policy just written, through the same
- * runner; composer ci checks that page is current too. A non-zero exit
- * from the rewrite stops the run the way a failed git add does.
+ * Before it stages anything, the robot regenerates every page its refresh
+ * can make stale, from the policy just written, through the same runner:
+ * bin/front-versions.php rewrites the front page's Table 2-1
+ * (site/index.html), bin/docs-site.php rebuilds site/docs/ and
+ * docs/changelog.md, and bin/agent-ready.php rewrites the Markdown twins
+ * of the pages (site/index.md, site/llms-full.txt); composer ci checks
+ * that all of them are current too. A non-zero exit from a generator
+ * stops the run the way a failed git add does.
  *
  * The gate: the robot commits on the checked-out main commit (it pushes
  * only from the default branch), then runs composer ci in the same job.
@@ -71,8 +75,12 @@ final readonly class PolicyBot
 
     /**
      * The only paths a policy refresh may change: the policy data plus the
-     * one generated page (the front page's Table 2-1); a commit stages
-     * exactly these, nothing else.
+     * generated pages, each written by the generator the robot runs before
+     * staging: the front page's Table 2-1 (site/index.html,
+     * bin/front-versions.php), the docs site (site/docs/, docs/changelog.md,
+     * bin/docs-site.php) and the Markdown twins of the pages
+     * (site/index.md, site/llms-full.txt, bin/agent-ready.php); a commit
+     * stages exactly these, nothing else.
      *
      * @var list<string>
      */
@@ -80,6 +88,10 @@ final readonly class PolicyBot
         'policy/policy.json',
         'policy/sources.json',
         'site/index.html',
+        'site/index.md',
+        'site/llms-full.txt',
+        'site/docs',
+        'docs/changelog.md',
     ];
 
     /**
@@ -516,14 +528,17 @@ final readonly class PolicyBot
             return 1;
         }
 
-        // The policy just written is the table's source of truth, so the
-        // front page is rewritten from it before anything is staged. On a
-        // --touch heartbeat this is a no-op; it still runs.
-        $status = $this->runFrontVersions();
-        if ($status !== 0) {
-            $this->say("front-versions failed (exit {$status}); the robot stops here\n");
+        // The policy just written is the record every generated page reads
+        // from, so each generator composer ci checks runs before anything
+        // is staged: Table 2-1 first, then the docs site, then the Markdown
+        // twins. On a --touch heartbeat they are no-ops; they still run.
+        foreach (['bin/front-versions.php', 'bin/docs-site.php', 'bin/agent-ready.php'] as $script) {
+            $status = $this->runGenerator($script);
+            if ($status !== 0) {
+                $this->say("{$script} failed (exit {$status}); the robot stops here\n");
 
-            return 1;
+                return 1;
+            }
         }
 
         $result = $this->runGit(['add', ...self::DATA_ALLOWLIST]);
@@ -599,21 +614,22 @@ final readonly class PolicyBot
     }
 
     /**
-     * Rewrite the front page's Table 2-1 (site/index.html) from the policy
-     * the refresher just wrote, in the repo root, through the same runner
-     * as the refresher and git so tests can fake it. The command line is
-     * echoed first (masked) and its streams are replayed (masked). A
-     * command that cannot start counts as a failure with status 1.
+     * Run one site generator (a bin/*.php script that rewrites a generated
+     * page from the policy the refresher just wrote), in the repo root,
+     * through the same runner as the refresher and git so tests can fake
+     * it. The command line is echoed first (masked) and its streams are
+     * replayed (masked). A command that cannot start counts as a failure
+     * with status 1.
      */
-    private function runFrontVersions(): int
+    private function runGenerator(string $script): int
     {
-        $argv = [PHP_BINARY, $this->repoRoot . '/bin/front-versions.php'];
+        $argv = [PHP_BINARY, $this->repoRoot . '/' . $script];
         $this->say('$ ' . implode(' ', $argv) . "\n");
 
         try {
             $result = $this->runner->run($argv);
         } catch (CommandException $e) {
-            $this->err('front-versions could not start: ' . $e->getMessage() . "\n");
+            $this->err("{$script} could not start: " . $e->getMessage() . "\n");
 
             return 1;
         }

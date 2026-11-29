@@ -11,9 +11,12 @@ use RuntimeException;
  * argv names refresh-policy.php pop the next scripted exit code and write
  * the next report to the requested --report path. Git calls return the
  * scripted result for their subcommand, or success with empty streams.
- * Composer calls (the gate) return $gate. Front-versions calls (the Table
- * 2-1 rewrite) return $frontVersions. Every call is recorded; any other
- * call throws, so a test can never silently run a real command.
+ * Composer calls (the gate) return $gate. The site generators return
+ * their own scripted result: front-versions (the Table 2-1 rewrite)
+ * returns $frontVersions, docs-site (the docs site rebuild) returns
+ * $docsSite and agent-ready (the Markdown twins) returns $agentReady.
+ * Every call is recorded; any other call throws, so a test can never
+ * silently run a real command.
  */
 final class FakeRunner
 {
@@ -54,6 +57,22 @@ final class FakeRunner
      * @var array{status: int, stdout: string, stderr: string}
      */
     public array $frontVersions = ['status' => 0, 'stdout' => '', 'stderr' => ''];
+
+    /**
+     * The scripted result for the docs-site generator (any call whose argv
+     * names docs-site.php). Green by default.
+     *
+     * @var array{status: int, stdout: string, stderr: string}
+     */
+    public array $docsSite = ['status' => 0, 'stdout' => '', 'stderr' => ''];
+
+    /**
+     * The scripted result for the agent-ready generator (any call whose
+     * argv names agent-ready.php). Green by default.
+     *
+     * @var array{status: int, stdout: string, stderr: string}
+     */
+    public array $agentReady = ['status' => 0, 'stdout' => '', 'stderr' => ''];
 
     private int $call = 0;
 
@@ -100,6 +119,12 @@ final class FakeRunner
             }
             if (str_contains($joined, 'front-versions.php')) {
                 return $this->frontVersions;
+            }
+            if (str_contains($joined, 'docs-site.php')) {
+                return $this->docsSite;
+            }
+            if (str_contains($joined, 'agent-ready.php')) {
+                return $this->agentReady;
             }
 
             throw new RuntimeException("FakeRunner has no rule for: {$joined}");
