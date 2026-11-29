@@ -46,6 +46,9 @@
 <h2 id="unreleased"><span class="docs-heading-tail"><span>Unreleased</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
 <li>
+<p>Changed: the Composer minimum (<code>tools.composer.minimum</code>) is now 2.11.0, the oldest line upstream still supports (2.8 reached end of life on 2025-11-13, 2.10 on 2026-10-29), so PROCTOR's <code>composer-version</code> check fails a Composer below 2.11 and the policy robot can commit its refresh again.</p>
+</li>
+<li>
 <p>Changed: CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in the a11y checker copy). A push runs the fast tier (composer ci, the audits, PROCTOR, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, browser a11y, the MySQL 8.4 probe) runs nightly, on tags and on manual runs. The robot schedules run the fast tier. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.</p>
 </li>
 <li>

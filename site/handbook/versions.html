@@ -199,11 +199,14 @@ check: <code>node-eol</code>. It reads <code>.nvmrc</code>, <code>.node-version<
 <code>node</code> image in CI and Dockerfiles: an active line passes, a security-only line
 warns and an EOL line fails. <code>engines.node</code> and an odd major warn.</p>
 <h2 id="tool-minimums"><a class="hb-sec" href="#tool-minimums">§1.4</a> Tool minimums</h2>
-<p>The <code>tools</code> block sets a minimum version for a developer tool. Each key is a
-tool name, each value a <code>minimum</code> version. Today it holds Composer at 2.8.0.</p>
-<p>Composer 2.8.0 is the first release with the explicit <code>composer audit --abandoned</code> flag, so a tool can pick its own abandoned-package behavior
-instead of inheriting the <code>fail</code> default (changelog:
-<a href="https://getcomposer.org/changelog/2.8.0">https://getcomposer.org/changelog/2.8.0</a>).</p>
+<p>The <code>tools</code> block sets a minimum version for a developer tool. Each key
+is a tool name, each value a <code>minimum</code> version. Today it holds Composer
+at 2.11.0.</p>
+<p>Composer 2.11.0 is the start of the oldest line upstream still supports: 2.8
+reached end of life on 2025-11-13 and 2.10 on 2026-10-29
+(<a href="https://endoflife.date/composer">https://endoflife.date/composer</a>). The minimum follows that window, and the
+policy robot refuses a refresh while the minimum sits on a line past its end
+of life.</p>
 <p>PROCTOR will check a developer's Composer against this minimum and fail fast
 below it. PROCTOR check: <code>composer-version</code>. The minimum is a floor, not a
 ceiling: we do not go lower, no matter how the crowd sings for more.</p>
@@ -213,7 +216,7 @@ ceiling: we do not go lower, no matter how the crowd sings for more.</p>
       </article>
       <nav class="hb-pager" aria-label="Previous and next chapters"><a class="hb-pager__link hb-pager__link--prev" href="./"><span class="hb-pager__dir">Back to</span><span class="hb-pager__name">Contents</span></a><a class="hb-pager__link hb-pager__link--next" href="dependencies.html" rel="next"><span class="hb-pager__dir">Next · Chapter 2</span><span class="hb-pager__name">Dependencies</span></a></nav>
 
-  <p class="hb-source">Set from <a href="https://github.com/waynestate/creed/blob/main/handbook/versions.md"><code>handbook/versions.md</code> on GitHub</a>, impression <code>f53d6cb</code>. Found a mistake? Fix the Markdown; this page is rebuilt from it.</p>
+  <p class="hb-source">Set from <a href="https://github.com/waynestate/creed/blob/main/handbook/versions.md"><code>handbook/versions.md</code> on GitHub</a>, impression <code>0fa07a1</code>. Found a mistake? Fix the Markdown; this page is rebuilt from it.</p>
 </main>
 </div>
 

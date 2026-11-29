@@ -961,6 +961,7 @@ Source: https://creed.apps.wayne.edu/docs/changelog.html
 
 ### Unreleased [#](https://creed.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Changed: the Composer minimum (`tools.composer.minimum`) is now 2.11.0, the oldest line upstream still supports (2.8 reached end of life on 2025-11-13, 2.10 on 2026-10-29), so PROCTOR's `composer-version` check fails a Composer below 2.11 and the policy robot can commit its refresh again.
 - Changed: CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in the a11y checker copy). A push runs the fast tier (composer ci, the audits, PROCTOR, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, browser a11y, the MySQL 8.4 probe) runs nightly, on tags and on manual runs. The robot schedules run the fast tier. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.
 - Added: `bin/front-tally.php` (`composer site:tally` writes, `site:tally-check` is wired into `composer ci`) writes the front page's counts from `BEST_PRACTICES.md`, the record: the practice count in the meta description, the title-page tally, the contents heading, the "All N are in that file" line, each contents row's clause range and stamp bar, and the errata's backlog count. A chapter with no contents row gets one, linked to its heading. Practice 62 (section 12) made the front page say 61 practices and eleven chapters with Documented at 18; it now says 62, twelve and 19, and lists section 12 in the contents. `tests/FrontTallyTest.php` runs the script against throwaway roots; `FrontPageTallyTest` still holds the stamp on each reprinted clause.
 - Added: practice 62 and section 12 ("Deprecation and removal") in BEST_PRACTICES.md, and a "Deprecations" section in `handbook/dependencies.md`, for the D-174 deprecation window: a removal of a stack package's API ships no sooner than 4 weeks after the release that announced the deprecation (packages below 1.0) or in the next major (1.0 and later); the announcement is an entry in CREED's policy `deprecations`, recorded before or with the announcing release; PROCTOR's `deprecations` check warns, and never fails, while an app's `composer.lock` still holds the package (the check ships in a later PROCTOR release).
@@ -3508,9 +3509,9 @@ An app **MUST** build on a Node line that has not reached end of life. PROCTOR c
 
 ### [§1.4](https://creed.apps.wayne.edu/handbook/versions.html#tool-minimums) Tool minimums
 
-The `tools` block sets a minimum version for a developer tool. Each key is a tool name, each value a `minimum` version. Today it holds Composer at 2.8.0.
+The `tools` block sets a minimum version for a developer tool. Each key is a tool name, each value a `minimum` version. Today it holds Composer at 2.11.0.
 
-Composer 2.8.0 is the first release with the explicit `composer audit --abandoned` flag, so a tool can pick its own abandoned-package behavior instead of inheriting the `fail` default (changelog: [https://getcomposer.org/changelog/2.8.0](https://getcomposer.org/changelog/2.8.0)).
+Composer 2.11.0 is the start of the oldest line upstream still supports: 2.8 reached end of life on 2025-11-13 and 2.10 on 2026-10-29 ([https://endoflife.date/composer](https://endoflife.date/composer)). The minimum follows that window, and the policy robot refuses a refresh while the minimum sits on a line past its end of life.
 
 PROCTOR will check a developer's Composer against this minimum and fail fast below it. PROCTOR check: `composer-version`. The minimum is a floor, not a ceiling: we do not go lower, no matter how the crowd sings for more.
 
@@ -3519,7 +3520,7 @@ In [`policy.json`](https://github.com/waynestate/creed/blob/main/policy/policy.j
 - **`components.*.versions.*.latest_patch`**: set per version
 - **`components.*.versions.*.latest_patch_checked`**: set per version
 
-Set from [`handbook/versions.md` on GitHub](https://github.com/waynestate/creed/blob/main/handbook/versions.md), impression `f53d6cb`. Found a mistake? Fix the Markdown; this page is rebuilt from it.
+Set from [`handbook/versions.md` on GitHub](https://github.com/waynestate/creed/blob/main/handbook/versions.md), impression `0fa07a1`. Found a mistake? Fix the Markdown; this page is rebuilt from it.
 
 ---
 
