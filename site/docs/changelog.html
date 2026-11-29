@@ -46,6 +46,9 @@
 <h2 id="unreleased"><span class="docs-heading-tail"><span>Unreleased</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
 <li>
+<p>Fixed: the policy robot regenerates the docs site and the agent-ready twins (site/index.md, site/llms-full.txt) after Table 2-1, so a refresh that changes a version passes its own gate instead of going to a merge request.</p>
+</li>
+<li>
 <p>Changed: the Composer minimum (<code>tools.composer.minimum</code>) is now 2.11.0, the oldest line upstream still supports (2.8 reached end of life on 2025-11-13, 2.10 on 2026-10-29), so PROCTOR's <code>composer-version</code> check fails a Composer below 2.11 and the policy robot can commit its refresh again.</p>
 </li>
 <li>
