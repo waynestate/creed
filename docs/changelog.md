@@ -9,6 +9,7 @@ description: All notable changes to this project.
 
 ## Unreleased
 
+- Fixed: the policy bot read GitLab's answers as objects and lost the issue list, so it opened a new alert issue on every run.
 - Fixed: the policy robot regenerates the docs site and the agent-ready twins (site/index.md, site/llms-full.txt) after Table 2-1, so a refresh that changes a version passes its own gate instead of going to a merge request.
 - Changed: the Composer minimum (`tools.composer.minimum`) is now 2.11.0, the oldest line upstream still supports (2.8 reached end of life on 2025-11-13, 2.10 on 2026-10-29), so PROCTOR's `composer-version` check fails a Composer below 2.11 and the policy robot can commit its refresh again.
 - Changed: CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in the a11y checker copy). A push runs the fast tier (composer ci, the audits, PROCTOR, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, browser a11y, the MySQL 8.4 probe) runs nightly, on tags and on manual runs. The robot schedules run the fast tier. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.
