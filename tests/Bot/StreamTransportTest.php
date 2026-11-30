@@ -43,16 +43,17 @@ final class StreamTransportTest extends PHPUnitTestCase
 
         $port = self::freePort();
         $log = self::$tempFolder . '/server.log';
-        self::$server = proc_open(
+        $server = proc_open(
             [PHP_BINARY, '-S', '127.0.0.1:' . $port, $router],
             [1 => ['file', $log, 'a'], 2 => ['file', $log, 'a']],
             $pipes,
             self::$tempFolder,
         );
-        if (!is_resource(self::$server)) {
+        if (!is_resource($server)) {
             self::removeTempFolder();
             self::fail("could not start PHP's built-in server on 127.0.0.1:{$port}");
         }
+        self::$server = $server;
 
         $deadline = microtime(true) + 5.0;
         while (microtime(true) < $deadline) {
@@ -84,10 +85,8 @@ final class StreamTransportTest extends PHPUnitTestCase
             ['iid' => 7, 'title' => '[auto-alert] held:php:8.3:security_until'],
             ['iid' => 8, 'title' => '[auto-alert] held:laravel:12:latest_patch'],
         ], $issues);
-        self::assertIsArray($issues[0]);
         self::assertSame(7, $issues[0]['iid']);
         self::assertSame('[auto-alert] held:php:8.3:security_until', $issues[0]['title']);
-        self::assertIsArray($issues[1]);
         self::assertSame(8, $issues[1]['iid']);
         self::assertSame('[auto-alert] held:laravel:12:latest_patch', $issues[1]['title']);
     }
@@ -97,7 +96,6 @@ final class StreamTransportTest extends PHPUnitTestCase
     {
         $issue = $this->makeClient()->createIssue('[auto-alert] held:x', 'held php 8.3: security_until', ['auto-alert']);
 
-        self::assertIsArray($issue);
         self::assertSame(3, $issue['iid']);
     }
 
