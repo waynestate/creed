@@ -76,7 +76,7 @@ final class GitLabClient
                         $status = (int) $matches[1];
                     }
                 }
-                $body = json_decode((string) $raw);
+                $body = json_decode((string) $raw, true);
                 if ($body === null && trim((string) $raw) !== '') {
                     $body = (string) $raw;
                 }
