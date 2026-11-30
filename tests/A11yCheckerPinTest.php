@@ -31,14 +31,25 @@ final class A11yCheckerPinTest extends TestCase
 
     private const AXE_CORE_VERSION = '4.14.1';
 
-    /** The Playwright release the pinned image carries its browsers for. */
-    private const PLAYWRIGHT_VERSION = '1.65.0';
-
     /** How to bring a drifted pin back, in one commit. */
     private const UPDATE = 'To update the a11y pin, in one commit: bump the preflight/a11y tag in .gitlab-ci.yml, '
         . 'recopy the checker byte for byte with git -C <a Preflight clone> show <tag>:templates/a11y/check.mjs '
         . '> tools/a11y/check.mjs (LF line endings), move the image string in scripts/a11y.sh and scripts/a11y.ps1 '
         . 'and the pins in tools/a11y/package.json to the new tag, and update the constants in this test.';
+
+    /**
+     * The Playwright release the pinned image carries its browsers for.
+     * Read from the image tag, the one source scripts/a11y.sh, scripts/a11y.ps1
+     * and the template itself read it from, so the pin cannot drift from the image.
+     */
+    private static function pinnedPlaywrightVersion(): string
+    {
+        if (!preg_match('/^mcr\.microsoft\.com\/playwright:v(\d+\.\d+\.\d+)-\w+@sha256:[0-9a-f]{64}$/', self::IMAGE, $matches)) {
+            self::fail('cannot read the Playwright release from the pinned image tag ' . self::IMAGE . '. ' . self::UPDATE);
+        }
+
+        return $matches[1];
+    }
 
     #[Test]
     public function theVendoredCheckerMatchesThePinnedTagByteForByte(): void
@@ -116,7 +127,7 @@ final class A11yCheckerPinTest extends TestCase
             'axe-core must pin the template axe_core_version default. ' . self::UPDATE,
         );
         self::assertSame(
-            self::PLAYWRIGHT_VERSION,
+            self::pinnedPlaywrightVersion(),
             $dependencies['playwright'] ?? null,
             'playwright must pin the release the pinned image carries. ' . self::UPDATE,
         );
