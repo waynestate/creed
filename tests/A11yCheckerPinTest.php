@@ -18,27 +18,38 @@ final class A11yCheckerPinTest extends TestCase
     private const ROOT = __DIR__ . '/..';
 
     /** The Preflight tag the a11y component runs at in .gitlab-ci.yml. */
-    private const PREFLIGHT_TAG = '0.13.0';
+    private const PREFLIGHT_TAG = '0.13.1';
 
     /** SHA-256 of templates/a11y/check.mjs at that tag, LF line endings. */
     private const CHECKER_SHA256 = '6157b304445d9d21079f12b99c1c610eeb53f16bfcb5b1b3c1bd391ddb1c8b9d';
 
     /** The image default of the a11y component at that tag, digest included. */
-    private const IMAGE = 'mcr.microsoft.com/playwright:v1.65.0-noble@sha256:9beb546099e11f52d62e505537914870e01a67e0e6b00ae41da4775324e73dbe';
+    private const IMAGE = 'mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579';
 
     /** The axe versions the a11y component defaults to at that tag. */
-    private const AXE_PLAYWRIGHT_VERSION = '4.14.0';
+    private const AXE_PLAYWRIGHT_VERSION = '4.14.1';
 
     private const AXE_CORE_VERSION = '4.14.1';
-
-    /** The Playwright release the pinned image carries its browsers for. */
-    private const PLAYWRIGHT_VERSION = '1.65.0';
 
     /** How to bring a drifted pin back, in one commit. */
     private const UPDATE = 'To update the a11y pin, in one commit: bump the preflight/a11y tag in .gitlab-ci.yml, '
         . 'recopy the checker byte for byte with git -C <a Preflight clone> show <tag>:templates/a11y/check.mjs '
         . '> tools/a11y/check.mjs (LF line endings), move the image string in scripts/a11y.sh and scripts/a11y.ps1 '
         . 'and the pins in tools/a11y/package.json to the new tag, and update the constants in this test.';
+
+    /**
+     * The Playwright release the pinned image carries its browsers for.
+     * Read from the image tag, the one source scripts/a11y.sh, scripts/a11y.ps1
+     * and the template itself read it from, so the pin cannot drift from the image.
+     */
+    private static function pinnedPlaywrightVersion(): string
+    {
+        if (!preg_match('/^mcr\.microsoft\.com\/playwright:v(\d+\.\d+\.\d+)-\w+@sha256:[0-9a-f]{64}$/', self::IMAGE, $matches)) {
+            self::fail('cannot read the Playwright release from the pinned image tag ' . self::IMAGE . '. ' . self::UPDATE);
+        }
+
+        return $matches[1];
+    }
 
     #[Test]
     public function theVendoredCheckerMatchesThePinnedTagByteForByte(): void
@@ -99,6 +110,31 @@ final class A11yCheckerPinTest extends TestCase
     }
 
     #[Test]
+    public function theLocalScriptsNameThePinnedAxeCore(): void
+    {
+        $scripts = [
+            'scripts/a11y.sh',
+            'scripts/a11y.ps1',
+        ];
+        foreach ($scripts as $script) {
+            $code = (string) file_get_contents(self::ROOT . '/' . $script);
+            self::assertNotFalse(
+                preg_match_all('/"axeCoreVersion"\s*:\s*"([^"]+)"/', $code, $matches),
+                "could not scan {$script} for its axeCoreVersion",
+            );
+            self::assertNotEmpty($matches[0], $script . ' names no axeCoreVersion');
+
+            foreach (array_unique($matches[1]) as $version) {
+                self::assertSame(
+                    self::AXE_CORE_VERSION,
+                    $version,
+                    $script . ' names axe-core ' . $version . ', not ' . self::AXE_CORE_VERSION . '. ' . self::UPDATE,
+                );
+            }
+        }
+    }
+
+    #[Test]
     public function theCheckerPackagesPinTheTemplateVersions(): void
     {
         $package = json_decode((string) file_get_contents(self::ROOT . '/tools/a11y/package.json'), true);
@@ -116,7 +152,7 @@ final class A11yCheckerPinTest extends TestCase
             'axe-core must pin the template axe_core_version default. ' . self::UPDATE,
         );
         self::assertSame(
-            self::PLAYWRIGHT_VERSION,
+            self::pinnedPlaywrightVersion(),
             $dependencies['playwright'] ?? null,
             'playwright must pin the release the pinned image carries. ' . self::UPDATE,
         );
