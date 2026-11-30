@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed: CI pins Preflight 0.13.1: the a11y component's image moves to Playwright v1.65.1-noble and its @axe-core/playwright default to 4.14.1 (axe-core stays 4.14.1); the local gate follows, `scripts/a11y.sh` and `scripts/a11y.ps1` name the new image, and `tools/a11y/package.json` pins @axe-core/playwright 4.14.1 and playwright 1.65.1.
 - Fixed: `scripts/a11y.sh` and `scripts/a11y.ps1` named axe-core 4.14.0 in their checker config, while the pinned Preflight 0.13.0 template defaults `axe_core_version` to 4.14.1 and `tools/a11y/package.json` installs 4.14.1, so a local a11y run refused itself; they now name 4.14.1, and `A11yCheckerPinTest` holds both scripts to the pin.
 - Fixed: the policy bot read GitLab's answers as objects and lost the issue list, so it opened a new alert issue on every run.
 - Fixed: the policy robot regenerates the docs site and the agent-ready twins (site/index.md, site/llms-full.txt) after Table 2-1, so a refresh that changes a version passes its own gate instead of going to a merge request.
