@@ -110,6 +110,31 @@ final class A11yCheckerPinTest extends TestCase
     }
 
     #[Test]
+    public function theLocalScriptsNameThePinnedAxeCore(): void
+    {
+        $scripts = [
+            'scripts/a11y.sh',
+            'scripts/a11y.ps1',
+        ];
+        foreach ($scripts as $script) {
+            $code = (string) file_get_contents(self::ROOT . '/' . $script);
+            self::assertNotFalse(
+                preg_match_all('/"axeCoreVersion"\s*:\s*"([^"]+)"/', $code, $matches),
+                "could not scan {$script} for its axeCoreVersion",
+            );
+            self::assertNotEmpty($matches[0], $script . ' names no axeCoreVersion');
+
+            foreach (array_unique($matches[1]) as $version) {
+                self::assertSame(
+                    self::AXE_CORE_VERSION,
+                    $version,
+                    $script . ' names axe-core ' . $version . ', not ' . self::AXE_CORE_VERSION . '. ' . self::UPDATE,
+                );
+            }
+        }
+    }
+
+    #[Test]
     public function theCheckerPackagesPinTheTemplateVersions(): void
     {
         $package = json_decode((string) file_get_contents(self::ROOT . '/tools/a11y/package.json'), true);
