@@ -47,6 +47,7 @@ final class PolicyBotJobTest extends TestCase
     public function theRefreshPatchesJobSkipsTheRobotSchedule(): void
     {
         self::assertStringContainsString('$CREED_JOB != "policy-bot"', self::jobBody('refresh-patches'));
+        self::assertStringContainsString('$PREFLIGHT_TIER != "full"', self::jobBody('refresh-patches'));
     }
 
     #[Test]
