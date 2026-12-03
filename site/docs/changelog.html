@@ -46,6 +46,9 @@
 <h2 id="unreleased"><span class="docs-heading-tail"><span>Unreleased</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
 <li>
+<p>Fixed: the check-only refresh-patches job no longer runs on the nightly full schedule (PREFLIGHT_TIER=full), so upstream patch drift stops failing the nightly; it still runs on the fast-tier check-only schedules.</p>
+</li>
+<li>
 <p>Changed: CI pins Preflight 0.13.1: the a11y component's image moves to Playwright v1.65.1-noble and its @axe-core/playwright default to 4.14.1 (axe-core stays 4.14.1); the local gate follows, <code>scripts/a11y.sh</code> and <code>scripts/a11y.ps1</code> name the new image, and <code>tools/a11y/package.json</code> pins @axe-core/playwright 4.14.1 and playwright 1.65.1.</p>
 </li>
 <li>
