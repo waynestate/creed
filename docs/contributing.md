@@ -28,7 +28,7 @@ With only Docker (the same line works in PowerShell and sh):
 
 ```sh
 docker run --rm -v "${PWD}:/app" -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
-docker run --rm -v "${PWD}:/app" -w /app php:8.5-cli vendor/bin/phpunit
+docker run --rm -v "${PWD}:/app" -w /app php:8.6-cli vendor/bin/phpunit
 ```
 
 `composer ci` runs `composer validate --strict`, the tests, the policy validator, Pint, the handbook lint, the handbook site and agent-ready freshness checks, PHPStan, `composer audit` and the docs site freshness check. On Windows, if tests fail oddly after a Docker install, delete `vendor/` and install again.

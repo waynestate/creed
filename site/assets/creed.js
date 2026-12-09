@@ -102,7 +102,7 @@
       inertia: { "2": "current", "3": "current" }
     },
     requires: {
-      laravel: { "10": { php: ["8.1", "8.3"], mysql: "5.7", mariadb: "10.10" }, "11": { php: ["8.2", "8.4"], mysql: "5.7", mariadb: "10.3" }, "12": { php: ["8.2", "8.5"], mysql: "5.7", mariadb: "10.3" }, "13": { php: ["8.3", "8.5"], mysql: "5.7", mariadb: "10.3" } },
+      laravel: { "10": { php: ["8.1", "8.3"], mysql: "5.7", mariadb: "10.10" }, "11": { php: ["8.2", "8.4"], mysql: "5.7", mariadb: "10.3" }, "12": { php: ["8.2", "8.5"], mysql: "5.7", mariadb: "10.3" }, "13": { php: ["8.3", "8.6"], mysql: "5.7", mariadb: "10.3" } },
       cakephp: { "4": { php: ["7.4", "8.5"] }, "5": { php: ["8.2", "8.5"] } },
       slim: { "4": { php: ["7.4", "8.5"] } }
     }

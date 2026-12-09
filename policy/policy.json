@@ -109,7 +109,7 @@
                     "requires": {
                         "php": {
                             "min": "8.3",
-                            "max": "8.5"
+                            "max": "8.6"
                         },
                         "mysql": "5.7",
                         "mariadb": "10.3"
