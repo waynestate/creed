@@ -47,12 +47,12 @@ site freshness check. On Windows, if tests fail oddly after a Docker install, de
 
 ## CI
 
-- **GitLab:** Preflight components (`php-test` on PHP 8.3, 8.4 and 8.5, `composer-audit`, `secret-detection`, `proctor` for the
+- **GitLab:** Preflight components (`php-test` on PHP 8.3, 8.4, 8.5 and 8.6, `composer-audit`, `secret-detection`, `proctor` for the
   `deploy/` layer, which blocks on a failing check, `a11y`, which runs axe-core on every page in `site/`, and `mysql56-migrate` as the `mysql56-probe` job, which asks a real
   MySQL 5.6.51 about the databases chapter on main and tag pipelines, and again as the `mysql84-probe` job, which asks MySQL 8.4.13), plus `composer-ci` and `wayneui-copies` jobs. On scheduled pipelines, `refresh-patches`
   (check-only) runs on a schedule without `CREED_JOB`, and `policy-bot` on the Monday schedule that carries
   `CREED_JOB=policy-bot` (and by hand from the web).
-- Green means the tests passed on all three PHP versions, and `composer ci` passed (once, on the pinned Composer image).
+- Green means the tests passed on all four PHP versions, and `composer ci` passed (once, on the pinned Composer image).
 
 ## Keeping the policy current
 
