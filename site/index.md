@@ -463,7 +463,7 @@ Two ways in: read the policy from your own PHP tool, or clone CREED and run its 
 
 ### A.1 Read the policy from PHP
 
-Any OS with PHP 8.3 or newer and Composer. On Packagist, 0.1.14, the fifteenth printing
+Any OS with PHP 8.3 or newer and Composer. On Packagist, 0.1.15, the sixteenth printing
 
 `$ composer require waynestate/creed`
 

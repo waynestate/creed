@@ -10,6 +10,8 @@ generator: Squire agent-ready
 
 ## Unreleased [#](https://creed.apps.wayne.edu/docs/changelog.html#unreleased)
 
+## 0.1.15 (2026-12-09) [#](https://creed.apps.wayne.edu/docs/changelog.html#0-1-15-2026-12-09)
+
 - Changed: the policy now lists PHP 8.6 as supported by Laravel 13 (Laravel 13.44 and later; `requires.php.max` is 8.6), and the front page's inspector copy follows. The docs' Docker test examples run on PHP 8.6. Laravel 12, CakePHP 4 and 5 and Slim 4 are unchanged (Slim 4 and Psalm 6 still do not support 8.6).
 - Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy); its composer-audit lock check is on by default.
 - Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
