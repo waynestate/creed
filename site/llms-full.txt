@@ -598,7 +598,7 @@ Checked
 
 #### §3.6 Pin CI components to a tag or SHA.
 
-Include shared CI components at a tag or a full commit SHA, never `~latest`. CREED's own pipeline pins its six Preflight components to the 0.13.1 tag.
+Include shared CI components at a tag or a full commit SHA, never `~latest`. CREED's own pipeline pins its six Preflight components to the 0.13.2 tag.
 
 Held by `ci.md` writes the rule. [PROCTOR](https://creed.apps.wayne.edu/#ahj-proctor) `preflight-pinned` (since 0.12.0) warns when any CI component include, [Preflight](https://creed.apps.wayne.edu/#ahj-preflight)'s or anyone else's, is not pinned to a full release tag or a commit SHA.
 
@@ -961,6 +961,7 @@ Source: https://creed.apps.wayne.edu/docs/changelog.html
 
 ### Unreleased [#](https://creed.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
 - Docs: CONTRIBUTING (docs/contributing.md) and MAINTAINING say to run the front page locally with `parity up` inside `deploy/`, whose `parity.json` is committed, instead of `parity init --from-squire`, which stops since Squire 0.12.0 removed its parity kit.
 - Fixed: the check-only refresh-patches job no longer runs on the nightly full schedule (PREFLIGHT_TIER=full), so upstream patch drift stops failing the nightly; it still runs on the fast-tier check-only schedules.
 - Changed: CI pins Preflight 0.13.1: the a11y component's image moves to Playwright v1.65.1-noble and its @axe-core/playwright default to 4.14.1 (axe-core stays 4.14.1); the local gate follows, `scripts/a11y.sh` and `scripts/a11y.ps1` name the new image, and `tools/a11y/package.json` pins @axe-core/playwright 4.14.1 and playwright 1.65.1.
@@ -2710,14 +2711,14 @@ Key words The key words **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT** and *
 
 - An automated accessibility check **SHOULD** run in CI on the app's key pages (the stack's accessibility design). Held by: Preflight's `a11y` component, below.
 - A manual keyboard and screen reader pass **MUST** happen before launch. An automated tool catches regressions; it is not proof of conformance, and it never replaces the pass (the stack's accessibility design). No check exists yet.
-- Preflight's `a11y` component (since 0.2.0; the pin is 0.13.1) is the stack's CI check: it opens the app's pages in Chromium, runs axe-core in light and dark at 320 and 1280 px, and fails the pipeline on any violation. An app **SHOULD** add `wcag22aa` to its tags for the WCAG 2.2 AA target above. Held by: Preflight's a11y component (templates/a11y/template.yml).
+- Preflight's `a11y` component (since 0.2.0; the pin is 0.13.2) is the stack's CI check: it opens the app's pages in Chromium, runs axe-core in light and dark at 320 and 1280 px, and fails the pipeline on any violation. An app **SHOULD** add `wcag22aa` to its tags for the WCAG 2.2 AA target above. Held by: Preflight's a11y component (templates/a11y/template.yml).
 
 ### [§10.4](https://creed.apps.wayne.edu/handbook/accessibility.html#not-decided-here) Not decided here
 
 - Whether and when the ADA Title II web rule applies to a given WSU unit. The rule applies WCAG 2.1 AA to public entities on dates that depend on the entity's size; the answer is for WSU's counsel and accessibility office, and this chapter does not decide it.
 - Which pages need a manual audit.
 
-Set from [`handbook/accessibility.md` on GitHub](https://github.com/waynestate/creed/blob/main/handbook/accessibility.md), impression `362d2ba`. Found a mistake? Fix the Markdown; this page is rebuilt from it.
+Set from [`handbook/accessibility.md` on GitHub](https://github.com/waynestate/creed/blob/main/handbook/accessibility.md), impression `7a25f53`. Found a mistake? Fix the Markdown; this page is rebuilt from it.
 
 ---
 
