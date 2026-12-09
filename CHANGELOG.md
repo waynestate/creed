@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy); its composer-audit lock check is on by default.
 - Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
 - Docs: CONTRIBUTING (docs/contributing.md) and MAINTAINING say to run the front page locally with `parity up` inside `deploy/`, whose `parity.json` is committed, instead of `parity init --from-squire`, which stops since Squire 0.12.0 removed its parity kit.
 - Fixed: the check-only refresh-patches job no longer runs on the nightly full schedule (PREFLIGHT_TIER=full), so upstream patch drift stops failing the nightly; it still runs on the fast-tier check-only schedules.
