@@ -9,6 +9,8 @@ description: All notable changes to this project.
 
 ## Unreleased
 
+- Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.
+
 ## 0.1.15 (2026-12-09)
 
 - Changed: the policy now lists PHP 8.6 as supported by Laravel 13 (Laravel 13.44 and later; `requires.php.max` is 8.6), and the front page's inspector copy follows. The docs' Docker test examples run on PHP 8.6. Laravel 12, CakePHP 4 and 5 and Slim 4 are unchanged (Slim 4 and Psalm 6 still do not support 8.6).

@@ -138,7 +138,7 @@ guess when it stops being so.
 #### Higher
 
 CREED itself requires PHP `^8.3`, like every stack package, and CI tests it on
-8.3, 8.4 and 8.5. The policy's floor for apps is a different number: `^8.2`
+8.3, 8.4, 8.5 and 8.6. The policy's floor for apps is a different number: `^8.2`
 until PHP 8.2 reaches end of life on 2026-12-31, then `^8.3`. Creed has always
 been one version ahead of everyone else, at least by his own account.
 
@@ -598,7 +598,7 @@ Checked
 
 #### §3.6 Pin CI components to a tag or SHA.
 
-Include shared CI components at a tag or a full commit SHA, never `~latest`. CREED's own pipeline pins its six Preflight components to the 0.14.0 tag.
+Include shared CI components at a tag or a full commit SHA, never `~latest`. CREED's own pipeline pins its six Preflight components to the 0.15.0 tag.
 
 Held by `ci.md` writes the rule. [PROCTOR](https://creed.apps.wayne.edu/#ahj-proctor) `preflight-pinned` (since 0.12.0) warns when any CI component include, [Preflight](https://creed.apps.wayne.edu/#ahj-preflight)'s or anyone else's, is not pinned to a full release tag or a commit SHA.
 
@@ -692,7 +692,7 @@ Partially
 
 #### §6.6 Run the test suite on every supported PHP version.
 
-CI runs CREED's unit tests on 8.3, 8.4 and 8.5, from its own floor up.
+CI runs CREED's unit tests on 8.3, 8.4, 8.5 and 8.6, from its own floor up.
 
 Held by [Preflight](https://creed.apps.wayne.edu/#ahj-preflight) `php-test`, a matrix in CREED's pipeline.
 
@@ -960,6 +960,8 @@ Source: https://creed.apps.wayne.edu/docs/changelog.html
 ## Changelog [#](https://creed.apps.wayne.edu/docs/changelog.html#changelog)
 
 ### Unreleased [#](https://creed.apps.wayne.edu/docs/changelog.html#unreleased)
+
+- Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.
 
 ### 0.1.15 (2026-12-09) [#](https://creed.apps.wayne.edu/docs/changelog.html#0-1-15-2026-12-09)
 
@@ -1261,8 +1263,8 @@ The documentation site is built by `composer docs` and checked by `composer docs
 
 ### CI [#](https://creed.apps.wayne.edu/docs/contributing.html#ci)
 
-- **GitLab:** Preflight components (`php-test` on PHP 8.3, 8.4 and 8.5, `composer-audit`, `secret-detection`, `proctor` for the `deploy/` layer, which blocks on a failing check, `a11y`, which runs axe-core on every page in `site/`, and `mysql56-migrate` as the `mysql56-probe` job, which asks a real MySQL 5.6.51 about the databases chapter on main and tag pipelines, and again as the `mysql84-probe` job, which asks MySQL 8.4.13), plus a `composer-ci` job and a `wayneui-copies` job. On scheduled pipelines, `refresh-patches` (check-only) runs on a schedule without `CREED_JOB`, and `policy-bot` runs on the Monday schedule that carries `CREED_JOB=policy-bot` (and by hand from the web).
-- Green means the tests passed on all three PHP versions, and `composer ci` passed (once, on the pinned Composer image).
+- **GitLab:** Preflight components (`php-test` on PHP 8.3, 8.4, 8.5 and 8.6, `composer-audit`, `secret-detection`, `proctor` for the `deploy/` layer, which blocks on a failing check, `a11y`, which runs axe-core on every page in `site/`, and `mysql56-migrate` as the `mysql56-probe` job, which asks a real MySQL 5.6.51 about the databases chapter on main and tag pipelines, and again as the `mysql84-probe` job, which asks MySQL 8.4.13), plus a `composer-ci` job and a `wayneui-copies` job. On scheduled pipelines, `refresh-patches` (check-only) runs on a schedule without `CREED_JOB`, and `policy-bot` runs on the Monday schedule that carries `CREED_JOB=policy-bot` (and by hand from the web).
+- Green means the tests passed on all four PHP versions, and `composer ci` passed (once, on the pinned Composer image).
 
 ### Keeping the policy current [#](https://creed.apps.wayne.edu/docs/contributing.html#keeping-the-policy-current)
 
@@ -1945,7 +1947,7 @@ A line marked `"current": true` is `Active` on every date and carries no `securi
 
 ### Higher [#](https://creed.apps.wayne.edu/docs/guides/support-states.html#higher)
 
-CREED itself requires PHP `^8.3`, like every stack package, and CI tests it on 8.3, 8.4 and 8.5. The policy's floor for apps is a different number: `^8.2` until PHP 8.2 reaches end of life on 2026-12-31, then `^8.3`. Creed has always been one version ahead of everyone else, at least by his own account.
+CREED itself requires PHP `^8.3`, like every stack package, and CI tests it on 8.3, 8.4, 8.5 and 8.6. The policy's floor for apps is a different number: `^8.2` until PHP 8.2 reaches end of life on 2026-12-31, then `^8.3`. Creed has always been one version ahead of everyone else, at least by his own account.
 
 ### Related [#](https://creed.apps.wayne.edu/docs/guides/support-states.html#related)
 
@@ -2515,7 +2517,7 @@ The front page, [`site/index.html`](https://creed.apps.wayne.edu/), is a static 
 
 `composer ci` is the same command CI runs on git.wayne.edu. It validates `composer.json`, runs the test suite (386 tests in 37 files on 2026-11-11), validates `policy/policy.json` and `policy/sources.json` against their schemas, checks style with Pint, lints the handbook, runs PHPStan and `composer audit`, and fails when the handbook site, the agent-ready files or the docs pages go stale, so the site you are reading cannot drift from `docs/`.
 
-Where it runs: git.wayne.edu runs the test suite on all three through Preflight's `php-test` component, and `composer ci` once on the pinned Composer image (PHP 8.5). GitLab also runs PROCTOR against the front page's `deploy/` layer (a failing check fails the pipeline; warnings never do), Preflight's `a11y` component on every page in `site/` (axe-core at WCAG 2.2 AA, light and dark, at 320 and 1280 px), and the strict WayneUI copies check. On main and tag pipelines the `mysql56-probe` job (Preflight's `mysql56-migrate` component on the amd64 runner) asks a real MySQL 5.6.51 whether every 5.6 claim in the databases chapter holds, and the `mysql84-probe` job (the same component with `mysql:8.4.13`, on any runner) asks 8.4 whether the chapter's "Moving to 8.4" section does.
+Where it runs: git.wayne.edu runs the test suite on all four through Preflight's `php-test` component, and `composer ci` once on the pinned Composer image (PHP 8.5). GitLab also runs PROCTOR against the front page's `deploy/` layer (a failing check fails the pipeline; warnings never do), Preflight's `a11y` component on every page in `site/` (axe-core at WCAG 2.2 AA, light and dark, at 320 and 1280 px), and the strict WayneUI copies check. On main and tag pipelines the `mysql56-probe` job (Preflight's `mysql56-migrate` component on the amd64 runner) asks a real MySQL 5.6.51 whether every 5.6 claim in the databases chapter holds, and the `mysql84-probe` job (the same component with `mysql:8.4.13`, on any runner) asks 8.4 whether the chapter's "Moving to 8.4" section does.
 
 The policy itself is proved every Monday: the [policy robot](https://creed.apps.wayne.edu/docs/guides/policy-bot.html) re-reads the upstream sources and, when anything moved, pushes the refresh to `main` if `composer ci` is green, or opens a merge request for a person if it is red.
 
@@ -2715,14 +2717,14 @@ Key words The key words **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT** and *
 
 - An automated accessibility check **SHOULD** run in CI on the app's key pages (the stack's accessibility design). Held by: Preflight's `a11y` component, below.
 - A manual keyboard and screen reader pass **MUST** happen before launch. An automated tool catches regressions; it is not proof of conformance, and it never replaces the pass (the stack's accessibility design). No check exists yet.
-- Preflight's `a11y` component (since 0.2.0; the pin is 0.14.0) is the stack's CI check: it opens the app's pages in Chromium, runs axe-core in light and dark at 320 and 1280 px, and fails the pipeline on any violation. An app **SHOULD** add `wcag22aa` to its tags for the WCAG 2.2 AA target above. Held by: Preflight's a11y component (templates/a11y/template.yml).
+- Preflight's `a11y` component (since 0.2.0; the pin is 0.15.0) is the stack's CI check: it opens the app's pages in Chromium, runs axe-core in light and dark at 320 and 1280 px, and fails the pipeline on any violation. An app **SHOULD** add `wcag22aa` to its tags for the WCAG 2.2 AA target above. Held by: Preflight's a11y component (templates/a11y/template.yml).
 
 ### [§10.4](https://creed.apps.wayne.edu/handbook/accessibility.html#not-decided-here) Not decided here
 
 - Whether and when the ADA Title II web rule applies to a given WSU unit. The rule applies WCAG 2.1 AA to public entities on dates that depend on the entity's size; the answer is for WSU's counsel and accessibility office, and this chapter does not decide it.
 - Which pages need a manual audit.
 
-Set from [`handbook/accessibility.md` on GitHub](https://github.com/waynestate/creed/blob/main/handbook/accessibility.md), impression `52163fa`. Found a mistake? Fix the Markdown; this page is rebuilt from it.
+Set from [`handbook/accessibility.md` on GitHub](https://github.com/waynestate/creed/blob/main/handbook/accessibility.md), impression `9b74340`. Found a mistake? Fix the Markdown; this page is rebuilt from it.
 
 ---
 

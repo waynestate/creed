@@ -292,7 +292,7 @@ Checked
 
 ### §3.6 Pin CI components to a tag or SHA.
 
-Include shared CI components at a tag or a full commit SHA, never `~latest`. CREED's own pipeline pins its six Preflight components to the 0.14.0 tag.
+Include shared CI components at a tag or a full commit SHA, never `~latest`. CREED's own pipeline pins its six Preflight components to the 0.15.0 tag.
 
 Held by `ci.md` writes the rule. [PROCTOR](https://creed.apps.wayne.edu/#ahj-proctor) `preflight-pinned` (since 0.12.0) warns when any CI component include, [Preflight](https://creed.apps.wayne.edu/#ahj-preflight)'s or anyone else's, is not pinned to a full release tag or a commit SHA.
 
@@ -386,7 +386,7 @@ Partially
 
 ### §6.6 Run the test suite on every supported PHP version.
 
-CI runs CREED's unit tests on 8.3, 8.4 and 8.5, from its own floor up.
+CI runs CREED's unit tests on 8.3, 8.4, 8.5 and 8.6, from its own floor up.
 
 Held by [Preflight](https://creed.apps.wayne.edu/#ahj-preflight) `php-test`, a matrix in CREED's pipeline.
 

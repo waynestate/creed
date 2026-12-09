@@ -26,7 +26,7 @@ A line marked `"current": true` is `Active` on every date and carries no `securi
 
 ## Higher [#](https://creed.apps.wayne.edu/docs/guides/support-states.html#higher)
 
-CREED itself requires PHP `^8.3`, like every stack package, and CI tests it on 8.3, 8.4 and 8.5. The policy's floor for apps is a different number: `^8.2` until PHP 8.2 reaches end of life on 2026-12-31, then `^8.3`. Creed has always been one version ahead of everyone else, at least by his own account.
+CREED itself requires PHP `^8.3`, like every stack package, and CI tests it on 8.3, 8.4, 8.5 and 8.6. The policy's floor for apps is a different number: `^8.2` until PHP 8.2 reaches end of life on 2026-12-31, then `^8.3`. Creed has always been one version ahead of everyone else, at least by his own account.
 
 ## Related [#](https://creed.apps.wayne.edu/docs/guides/support-states.html#related)
 
