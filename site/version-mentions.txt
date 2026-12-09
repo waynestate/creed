@@ -1,6 +1,6 @@
 # The front page's stack-project version mentions, held by bin/front-mentions.php.
 # One "<Name> <version>" per line; regenerate with: php bin/front-mentions.php
-CREED 0.1.14
+CREED 0.1.15
 HELMET 1.0.0
 PROCTOR 0.2.0
 PROCTOR 0.7.0
