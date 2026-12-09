@@ -58,11 +58,11 @@ final class PolicyRequiresTest extends TestCase
             'laravel 13' => [
                 '13',
                 [
-                    'php' => ['min' => '8.3', 'max' => '8.5'],
+                    'php' => ['min' => '8.3', 'max' => '8.6'],
                     'mysql' => '5.7',
                     'mariadb' => '10.3',
                 ],
-                ['min' => '8.3', 'max' => '8.5'],
+                ['min' => '8.3', 'max' => '8.6'],
             ],
         ];
     }
