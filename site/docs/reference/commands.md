@@ -104,14 +104,14 @@ sh
 
 ```sh
 docker run --rm -v "${PWD}:/app" -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
-docker run --rm -v "${PWD}:/app" -w /app php:8.5-cli vendor/bin/phpunit
+docker run --rm -v "${PWD}:/app" -w /app php:8.6-cli vendor/bin/phpunit
 ```
 
 PowerShell
 
 ```powershell
 docker run --rm -v "${PWD}:/app" -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
-docker run --rm -v "${PWD}:/app" -w /app php:8.5-cli vendor/bin/phpunit
+docker run --rm -v "${PWD}:/app" -w /app php:8.6-cli vendor/bin/phpunit
 ```
 
 ### Run the test suite [#](https://creed.apps.wayne.edu/docs/reference/commands.html#run-the-test-suite)

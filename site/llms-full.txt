@@ -66,7 +66,7 @@ With only Docker (the same line works in PowerShell and sh):
 
 ```
 docker run --rm -v "${PWD}:/app" -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
-docker run --rm -v "${PWD}:/app" -w /app php:8.5-cli vendor/bin/phpunit
+docker run --rm -v "${PWD}:/app" -w /app php:8.6-cli vendor/bin/phpunit
 ```
 
 The whole band fits in three commands, and nobody needs a solo.
@@ -961,6 +961,7 @@ Source: https://creed.apps.wayne.edu/docs/changelog.html
 
 ### Unreleased [#](https://creed.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Changed: the policy now lists PHP 8.6 as supported by Laravel 13 (Laravel 13.44 and later; `requires.php.max` is 8.6), and the front page's inspector copy follows. The docs' Docker test examples run on PHP 8.6. Laravel 12, CakePHP 4 and 5 and Slim 4 are unchanged (Slim 4 and Psalm 6 still do not support 8.6).
 - Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy); its composer-audit lock check is on by default.
 - Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
 - Docs: CONTRIBUTING (docs/contributing.md) and MAINTAINING say to run the front page locally with `parity up` inside `deploy/`, whose `parity.json` is committed, instead of `parity init --from-squire`, which stops since Squire 0.12.0 removed its parity kit.
@@ -1247,7 +1248,7 @@ With only Docker (the same line works in PowerShell and sh):
 
 ```sh
 docker run --rm -v "${PWD}:/app" -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
-docker run --rm -v "${PWD}:/app" -w /app php:8.5-cli vendor/bin/phpunit
+docker run --rm -v "${PWD}:/app" -w /app php:8.6-cli vendor/bin/phpunit
 ```
 
 `composer ci` runs `composer validate --strict`, the tests, the policy validator, Pint, the handbook lint, the handbook site and agent-ready freshness checks, PHPStan, `composer audit` and the docs site freshness check. On Windows, if tests fail oddly after a Docker install, delete `vendor/` and install again.
@@ -2039,7 +2040,7 @@ With only Docker (the same line works in PowerShell and sh):
 
 ```sh
 docker run --rm -v "${PWD}:/app" -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
-docker run --rm -v "${PWD}:/app" -w /app php:8.5-cli vendor/bin/phpunit
+docker run --rm -v "${PWD}:/app" -w /app php:8.6-cli vendor/bin/phpunit
 ```
 
 The whole band fits in three commands, and nobody needs a solo.
@@ -2231,14 +2232,14 @@ sh
 
 ```sh
 docker run --rm -v "${PWD}:/app" -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
-docker run --rm -v "${PWD}:/app" -w /app php:8.5-cli vendor/bin/phpunit
+docker run --rm -v "${PWD}:/app" -w /app php:8.6-cli vendor/bin/phpunit
 ```
 
 PowerShell
 
 ```powershell
 docker run --rm -v "${PWD}:/app" -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
-docker run --rm -v "${PWD}:/app" -w /app php:8.5-cli vendor/bin/phpunit
+docker run --rm -v "${PWD}:/app" -w /app php:8.6-cli vendor/bin/phpunit
 ```
 
 #### Run the test suite [#](https://creed.apps.wayne.edu/docs/reference/commands.html#run-the-test-suite)
