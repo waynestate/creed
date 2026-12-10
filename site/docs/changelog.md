@@ -12,6 +12,7 @@ generator: Squire agent-ready
 
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
 - Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.
+- Changed: PEREGRINE joins the cast lists (in development, no release or site yet).
 
 ## 0.1.15 (2026-12-09) [#](https://creed.apps.wayne.edu/docs/changelog.html#0-1-15-2026-12-09)
 
