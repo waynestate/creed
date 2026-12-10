@@ -76,6 +76,7 @@ function frontMentionsNames(): array
         'advisor' => 'ADVISOR',
         'weld' => 'WELD',
         'parity' => 'Parity',
+        'peregrine' => 'PEREGRINE',
         'playbook' => 'Playbook',
         'rolodex' => 'Rolodex',
         'teller' => 'Teller',
