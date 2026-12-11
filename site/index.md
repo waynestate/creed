@@ -453,7 +453,7 @@ CREED writes the rules down. These are the other projects in the stack, and the 
 - ![ADVISOR logo: a speech bubble with a gold compass needle](https://creed.apps.wayne.edu/assets/marks/advisor.png)[ADVISOR](https://advisor.apps.wayne.edu/) *new*An MCP server your agent can ask about the rules and dates.Explains; never gates (§6.4)
 - ![Squire logo: a satchel with a gold buckle](https://creed.apps.wayne.edu/assets/marks/squire.png)[Squire](https://squire.apps.wayne.edu/) *new*Carries the release to Citadel. This page deploys with it.The deploy gate, proposed
 - ![Parity logo: a spirit level with a gold bubble](https://creed.apps.wayne.edu/assets/marks/parity.png)[Parity](https://parity.apps.wayne.edu/) *new*Runs Citadel on your computer: its PHP image, its proxy and MySQL 5.6. Version 0.2.0 is out.[§6.5](https://creed.apps.wayne.edu/#c-6-5)
-- ![PEREGRINE logo: a green P with a falcon's head in its counter](https://creed.apps.wayne.edu/assets/marks/peregrine.png)PEREGRINE *new*Markdown to accessible PDF.In development, no release yet.
+- ![PEREGRINE logo: a green P with a falcon's head in its counter](https://creed.apps.wayne.edu/assets/marks/peregrine.png)[PEREGRINE](https://peregrine.apps.wayne.edu/) *new*Plain Markdown in, branded, accessible PDF out. Version 0.1.0 is out.Typesets; never edits
 - ![Drawbridge logo: a castle tower with its bridge down on a gold chain](https://creed.apps.wayne.edu/assets/marks/drawbridge.png)[Drawbridge](https://drawbridge.apps.wayne.edu/) *new*The Citadel sign-in gateway.Erratum E-8
 
 Appendix A

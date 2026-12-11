@@ -2,6 +2,7 @@
 # One "<Name> <version>" per line; regenerate with: php bin/front-mentions.php
 CREED 0.1.15
 HELMET 1.0.0
+PEREGRINE 0.1.0
 PROCTOR 0.2.0
 PROCTOR 0.7.0
 PROCTOR 0.9.0
