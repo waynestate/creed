@@ -2,6 +2,8 @@
 
 > CREED is the Wayne State app stack's written standard: 62 numbered practices, policy.json with the support dates for PHP, Laravel, Node, MySQL, Vue and Inertia, and a small PHP reader that tells a tool what state a version is in on a given day.
 
+**C**&IT **R**ules for **E**very **E**nterprise **D**eveloper.
+
 **The standard everything rests on.** The Wayne State App Stack Code: one policy file, one reader, and an
 inspector who stamps what he finds.
 

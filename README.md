@@ -10,6 +10,8 @@
   <img src="docs/readme/badges/policy.svg" alt="policy schema v1, 6 components">
 </div>
 
+**C**&IT **R**ules for **E**very **E**nterprise **D**eveloper.
+
 **The standard everything rests on.** The Wayne State App Stack Code: one policy file, one reader, and an
 inspector who stamps what he finds.
 
