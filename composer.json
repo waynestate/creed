@@ -69,7 +69,9 @@
         "docs": "php bin/docs-site.php",
         "docs:check": "php bin/docs-site.php --check",
         "fix": "pint",
-        "analyse": "phpstan analyse --memory-limit=1G"
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "stack-parts": "@php ../advisor/bin/advisor stack-parts --write=README.md",
+        "stack-parts:check": "@php ../advisor/bin/advisor stack-parts --check=README.md"
     },
     "scripts-descriptions": {
         "ci": "The full CI gate: validate, tests, policy schema, Pint, handbook lint, handbook site freshness, agent-ready files, front page Table 2-1 freshness, front page counts, front page version-mention allowlist, PHPStan, audit, docs site freshness. Same command as CI on git.wayne.edu.",
@@ -84,7 +86,9 @@
         "site:mentions": "Rewrite site/version-mentions.txt from the front page's stack-project version mentions.",
         "site:mentions-check": "Fail when a stack-project version mention on the front page is missing from site/version-mentions.txt, or a listed entry has no mention.",
         "docs": "Rebuild site/docs/ from docs/ with the shared docs builder (Squire's kit).",
-        "docs:check": "Fail when site/docs/ is stale against docs/, a nav path has no page, or a page fails the builder's checks."
+        "docs:check": "Fail when site/docs/ is stale against docs/, a nav path has no page, or a page fails the builder's checks.",
+        "stack-parts": "Rewrite the parts table in README.md from ADVISOR's parts list. Needs ADVISOR cloned beside this repo (../advisor).",
+        "stack-parts:check": "Fail when the parts table in README.md no longer matches ADVISOR's parts list. Needs ../advisor; CI's stack-parts job installs it."
     },
     "config": {
         "sort-packages": true,
