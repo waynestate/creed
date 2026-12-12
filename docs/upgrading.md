@@ -18,7 +18,7 @@ How CREED versions are cut, what each release changed that a consumer notices, a
 
 ## 0.1.12 (2026-11-19)
 
-The reader and schema are as they were in 0.1.11; policy.json gains the cakephp (4, 5) and slim (4) components, refreshed from endoflife.date and Packagist (a CakePHP major's dates come from its newest minor), and the PHP minimum_patch floors. The handbook gains the chapter Oracle, Banner and people and the AI chapter's WarriorGPT-only allowance for personal data in a prompt. The policy robot now rewrites the front page's Table 2-1 from the policy, and in/export.php ships in the Composer dist. The deploy kit is Squire 0.11.1 and deploy/ requires PROCTOR ^0.16.
+The reader and schema are as they were in 0.1.11; policy.json gains the cakephp (4, 5) and slim (4) components, refreshed from endoflife.date and Packagist (a CakePHP major's dates come from its newest minor), and the PHP minimum_patch floors. The handbook gains the chapter Oracle, Banner and people and the AI chapter's WarriorGPT-only allowance for personal data in a prompt. The policy robot now rewrites the front page's Table 2-1 from the policy, and bin/export.php ships in the Composer dist. The deploy kit is Squire 0.11.1 and deploy/ requires PROCTOR ^0.16.
 
 Refresh after upgrading: ADVISOR's bundled policy and handbook, so its answers quote the new components and wording. PROCTOR's generated reader needs no refresh.
 
