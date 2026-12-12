@@ -308,6 +308,31 @@ instance runner, so that capacity stays there.
 Creed Bratton, whose quality assurance work we all admire. His past is a
 mystery. Ours is in `policy/policy.json`, where it belongs.
 
+### Where it sits in WELD
+
+CREED is one part of WELD, the Wayne State application stack: the one every other part reads its dates from. The full lineup, no reunion tour required:
+
+| Part | What it is |
+|---|---|
+| **WayneUI** | interface (project 0) |
+| **CREED** | version policy and written standards |
+| **PROCTOR** | checks an app |
+| **SESAME** | sign-in inside the app |
+| **HELMET** | runtime baseline |
+| **Sourdough** | starter |
+| **Preflight** | CI components |
+| **Pinstripe** | coding standard |
+| **Booster** | upgrades |
+| **Rollcall** | fleet census |
+| **Drawbridge** | sign-in gateway |
+| **Squire** | deploy kit |
+| **Parity** | Citadel on your computer |
+| **PEREGRINE** | Markdown to accessible PDF |
+| **ADVISOR** | MCP server |
+| **WELD** | the Laravel starter app |
+
+The table is generated from ADVISOR's parts list: with ADVISOR cloned beside this repo, `composer stack-parts` rewrites it, and the `stack-parts` CI job fails when it drifts.
+
 Found a security problem? See [SECURITY.md](https://github.com/waynestate/creed/blob/HEAD/SECURITY.md); please do not open a public issue.
 
 ---
@@ -964,6 +989,7 @@ Source: https://creed.apps.wayne.edu/docs/changelog.html
 
 ### Unreleased [#](https://creed.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.
 - Site: `assets/stack-env.js` knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local `site/` folder. Until now the falcon flew every preview straight to production.
 - Changed: PEREGRINE is out (0.1.0), so it joins the cast as a full member: its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked), and the front page's authorities list links its name to peregrine.apps.wayne.edu with its role and release instead of "In development, no release yet."
 - Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
@@ -2614,7 +2640,7 @@ How CREED versions are cut, what each release changed that a consumer notices, a
 
 ### 0.1.12 (2026-11-19) [#](https://creed.apps.wayne.edu/docs/upgrading.html#0-1-12-2026-11-19)
 
-The reader and schema are as they were in 0.1.11; policy.json gains the cakephp (4, 5) and slim (4) components, refreshed from endoflife.date and Packagist (a CakePHP major's dates come from its newest minor), and the PHP minimum_patch floors. The handbook gains the chapter Oracle, Banner and people and the AI chapter's WarriorGPT-only allowance for personal data in a prompt. The policy robot now rewrites the front page's Table 2-1 from the policy, and in/export.php ships in the Composer dist. The deploy kit is Squire 0.11.1 and deploy/ requires PROCTOR ^0.16.
+The reader and schema are as they were in 0.1.11; policy.json gains the cakephp (4, 5) and slim (4) components, refreshed from endoflife.date and Packagist (a CakePHP major's dates come from its newest minor), and the PHP minimum_patch floors. The handbook gains the chapter Oracle, Banner and people and the AI chapter's WarriorGPT-only allowance for personal data in a prompt. The policy robot now rewrites the front page's Table 2-1 from the policy, and in/export.php ships in the Composer dist. The deploy kit is Squire 0.11.1 and deploy/ requires PROCTOR ^0.16.
 
 Refresh after upgrading: ADVISOR's bundled policy and handbook, so its answers quote the new components and wording. PROCTOR's generated reader needs no refresh.
 
