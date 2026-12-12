@@ -8,10 +8,10 @@
 <meta name="description" content="Every command in bin/ and the exit codes it returns, from composer ci to the refresh tools and the policy robot.">
 <meta name="docs-version" content="0.1.15">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/creed.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/creed.css?v=fb2a73e91d">
 <link rel="alternate" type="text/markdown" href="commands.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -53,64 +53,64 @@
 </thead>
 <tbody>
 <tr>
-<td><code>composer install</code></td>
-<td>Installs the project dependencies.</td>
+<td data-label="Command"><code>composer install</code></td>
+<td data-label="What it does">Installs the project dependencies.</td>
 </tr>
 <tr>
-<td><code>composer ci</code></td>
-<td>All checks, what CI runs, in order: <code>composer validate --strict</code>, the tests, the policy validator, Pint, the handbook lint, the handbook site and agent-ready freshness checks, PHPStan, <code>composer audit</code> and the docs site freshness check. CI on git.wayne.edu runs the same command.</td>
+<td data-label="Command"><code>composer ci</code></td>
+<td data-label="What it does">All checks, what CI runs, in order: <code>composer validate --strict</code>, the tests, the policy validator, Pint, the handbook lint, the handbook site and agent-ready freshness checks, PHPStan, <code>composer audit</code> and the docs site freshness check. CI on git.wayne.edu runs the same command.</td>
 </tr>
 <tr>
-<td><code>composer test</code></td>
-<td>Only the tests.</td>
+<td data-label="Command"><code>composer test</code></td>
+<td data-label="What it does">Only the tests.</td>
 </tr>
 <tr>
-<td><code>composer validate-policy</code></td>
-<td>Validate <code>policy.json</code>: every line dated or marked current, then its schema and its <code>minimum_patch</code> rules.</td>
+<td data-label="Command"><code>composer validate-policy</code></td>
+<td data-label="What it does">Validate <code>policy.json</code>: every line dated or marked current, then its schema and its <code>minimum_patch</code> rules.</td>
 </tr>
 <tr>
-<td><code>composer lint-handbook</code></td>
-<td>Lint the handbook.</td>
+<td data-label="Command"><code>composer lint-handbook</code></td>
+<td data-label="What it does">Lint the handbook.</td>
 </tr>
 <tr>
-<td><code>composer fix</code></td>
-<td>Fix code style.</td>
+<td data-label="Command"><code>composer fix</code></td>
+<td data-label="What it does">Fix code style.</td>
 </tr>
 <tr>
-<td><code>composer docs</code></td>
-<td>Rebuild <code>site/docs/</code> from <code>docs/</code> with the shared docs builder (SQUIRE's kit).</td>
+<td data-label="Command"><code>composer docs</code></td>
+<td data-label="What it does">Rebuild <code>site/docs/</code> from <code>docs/</code> with the shared docs builder (SQUIRE's kit).</td>
 </tr>
 <tr>
-<td><code>composer docs:check</code></td>
-<td>Fail when <code>site/docs/</code> is stale against <code>docs/</code>, a nav path has no page, or a page fails the builder's checks.</td>
+<td data-label="Command"><code>composer docs:<wbr>check</code></td>
+<td data-label="What it does">Fail when <code>site/docs/</code> is stale against <code>docs/</code>, a nav path has no page, or a page fails the builder's checks.</td>
 </tr>
 <tr>
-<td><code>composer site:handbook</code></td>
-<td>Rebuild <code>site/handbook/</code> from <code>handbook/*.md</code>.</td>
+<td data-label="Command"><code>composer site:<wbr>handbook</code></td>
+<td data-label="What it does">Rebuild <code>site/handbook/</code> from <code>handbook/*.md</code>.</td>
 </tr>
 <tr>
-<td><code>composer site:handbook-check</code></td>
-<td>Fail when <code>site/handbook/</code> is stale against <code>handbook/*.md</code>.</td>
+<td data-label="Command"><code>composer site:<wbr>handbook-check</code></td>
+<td data-label="What it does">Fail when <code>site/handbook/</code> is stale against <code>handbook/*.md</code>.</td>
 </tr>
 <tr>
-<td><code>composer site:agent-ready</code></td>
-<td>Rewrite the Markdown twins, <code>llms.txt</code>, <code>llms-full.txt</code>, <code>robots.txt</code> and <code>sitemap.xml</code> in <code>site/</code> (SQUIRE's agent-ready kit).</td>
+<td data-label="Command"><code>composer site:<wbr>agent-ready</code></td>
+<td data-label="What it does">Rewrite the Markdown twins, <code>llms.txt</code>, <code>llms-full.txt</code>, <code>robots.txt</code> and <code>sitemap.xml</code> in <code>site/</code> (SQUIRE's agent-ready kit).</td>
 </tr>
 <tr>
-<td><code>composer site:agent-ready-check</code></td>
-<td>Fail when those agent-ready files are stale.</td>
+<td data-label="Command"><code>composer site:<wbr>agent-ready-check</code></td>
+<td data-label="What it does">Fail when those agent-ready files are stale.</td>
 </tr>
 <tr>
-<td><code>composer site:tally</code></td>
-<td>Write the front page's counts from <code>BEST_PRACTICES.md</code>: the practice count in the meta description, the title-page tally, the contents heading, each contents row's clause range and stamp bar (a new chapter gets a row), and the errata's backlog count.</td>
+<td data-label="Command"><code>composer site:<wbr>tally</code></td>
+<td data-label="What it does">Write the front page's counts from <code>BEST_<wbr>PRACTICES.<wbr>md</code>: the practice count in the meta description, the title-page tally, the contents heading, each contents row's clause range and stamp bar (a new chapter gets a row), and the errata's backlog count.</td>
 </tr>
 <tr>
-<td><code>composer site:tally-check</code></td>
-<td>Fail when one of those counts is stale; <code>composer ci</code> runs it.</td>
+<td data-label="Command"><code>composer site:<wbr>tally-check</code></td>
+<td data-label="What it does">Fail when one of those counts is stale; <code>composer ci</code> runs it.</td>
 </tr>
 <tr>
-<td><code>composer analyse</code></td>
-<td>PHPStan.</td>
+<td data-label="Command"><code>composer analyse</code></td>
+<td data-label="What it does">PHPStan.</td>
 </tr>
 </tbody>
 </table></div>
@@ -126,56 +126,56 @@
 </thead>
 <tbody>
 <tr>
-<td><code>php bin/refresh-patches.php</code></td>
-<td>Refreshes the <code>latest_patch</code> and <code>latest_patch_checked</code> fields of the PHP, Laravel, and Node versions in <code>policy/policy.json</code> from the upstream feeds, and proposes new Vue lines from endoflife.date.</td>
+<td data-label="Tool"><code>php bin/<wbr>refresh-patches.<wbr>php</code></td>
+<td data-label="What it does">Refreshes the <code>latest_patch</code> and <code>latest_<wbr>patch_<wbr>checked</code> fields of the PHP, Laravel, and Node versions in <code>policy/<wbr>policy.<wbr>json</code> from the upstream feeds, and proposes new Vue lines from endoflife.date.</td>
 </tr>
 <tr>
-<td><code>php bin/refresh-policy.php</code></td>
-<td>Refreshes <code>policy/policy.json</code> from the canonical upstream feeds: support dates, latest patches, and new version lines, with provenance recorded in <code>policy/sources.json</code>.</td>
+<td data-label="Tool"><code>php bin/<wbr>refresh-policy.<wbr>php</code></td>
+<td data-label="What it does">Refreshes <code>policy/<wbr>policy.<wbr>json</code> from the canonical upstream feeds: support dates, latest patches, and new version lines, with provenance recorded in <code>policy/<wbr>sources.<wbr>json</code>.</td>
 </tr>
 <tr>
-<td><code>php bin/policy-bot.php run [--dry-run] [--offline &lt;dir&gt;]</code></td>
-<td>The CREED policy robot: it runs <code>bin/refresh-policy.php</code>, reads the run report, commits the policy data, runs <code>composer ci</code>, pushes straight to <code>main</code> with the job token when that passes (or opens <code>auto/policy-refresh</code> as a merge request labeled <code>auto-data</code> when it fails), and keeps its <code>auto-alert</code> issues in line. <code>--dry-run</code> prints the plan and changes nothing. See <a href="../guides/policy-bot.html">The policy robot</a>.</td>
+<td data-label="Tool"><code>php bin/<wbr>policy-bot.<wbr>php run [--dry-run] [--offline &lt;dir&gt;]</code></td>
+<td data-label="What it does">The CREED policy robot: it runs <code>bin/<wbr>refresh-policy.<wbr>php</code>, reads the run report, commits the policy data, runs <code>composer ci</code>, pushes straight to <code>main</code> with the job token when that passes (or opens <code>auto/<wbr>policy-refresh</code> as a merge request labeled <code>auto-data</code> when it fails), and keeps its <code>auto-alert</code> issues in line. <code>--dry-run</code> prints the plan and changes nothing. See <a href="../guides/policy-bot.html">The policy robot</a>.</td>
 </tr>
 <tr>
-<td><code>php bin/export.php</code></td>
-<td>Exports a namespace-prefixed copy of the CREED reader for a consumer package to carry under its own namespace, so two tools in one app never fight over a class name.</td>
+<td data-label="Tool"><code>php bin/<wbr>export.<wbr>php</code></td>
+<td data-label="What it does">Exports a namespace-prefixed copy of the CREED reader for a consumer package to carry under its own namespace, so two tools in one app never fight over a class name.</td>
 </tr>
 <tr>
-<td><code>php bin/validate-policy.php [--policy &lt;path&gt;]</code></td>
-<td>Fails, naming the component and version, when a line carries neither <code>security_until</code> nor <code>&quot;current&quot;: true</code>, or both; then validates <code>policy/policy.json</code> against <code>policy/policy.schema.json</code>, fails when a line's optional <code>minimum_patch</code> is not in that line or is above its <code>latest_patch</code>, and validates <code>policy/sources.json</code> against <code>policy/sources.schema.json</code> when present. <code>--policy &lt;path&gt;</code> runs the policy checks on another file instead (the tests point it at fixtures).</td>
+<td data-label="Tool"><code>php bin/<wbr>validate-policy.<wbr>php [--policy &lt;path&gt;]</code></td>
+<td data-label="What it does">Fails, naming the component and version, when a line carries neither <code>security_until</code> nor <code>&quot;current&quot;: true</code>, or both; then validates <code>policy/<wbr>policy.<wbr>json</code> against <code>policy/<wbr>policy.<wbr>schema.<wbr>json</code>, fails when a line's optional <code>minimum_patch</code> is not in that line or is above its <code>latest_patch</code>, and validates <code>policy/<wbr>sources.<wbr>json</code> against <code>policy/<wbr>sources.<wbr>schema.<wbr>json</code> when present. <code>--policy &lt;path&gt;</code> runs the policy checks on another file instead (the tests point it at fixtures).</td>
 </tr>
 <tr>
-<td><code>php bin/lint-handbook.php</code></td>
-<td>Lints the CREED handbook for RFC 2119 discipline.</td>
+<td data-label="Tool"><code>php bin/<wbr>lint-handbook.<wbr>php</code></td>
+<td data-label="What it does">Lints the CREED handbook for RFC 2119 discipline.</td>
 </tr>
 <tr>
-<td><code>php bin/build-handbook-site.php</code></td>
-<td>Builds the handbook pages of the CREED site from <code>handbook/*.md</code>.</td>
+<td data-label="Tool"><code>php bin/<wbr>build-handbook-site.<wbr>php</code></td>
+<td data-label="What it does">Builds the handbook pages of the CREED site from <code>handbook/*.md</code>.</td>
 </tr>
 <tr>
-<td><code>php bin/agent-ready.php</code></td>
-<td>Makes a static front page readable by agents: writes the Markdown twins, <code>llms.txt</code>, <code>llms-full.txt</code>, <code>robots.txt</code> and <code>sitemap.xml</code> into the site folder.</td>
+<td data-label="Tool"><code>php bin/<wbr>agent-ready.<wbr>php</code></td>
+<td data-label="What it does">Makes a static front page readable by agents: writes the Markdown twins, <code>llms.txt</code>, <code>llms-full.txt</code>, <code>robots.txt</code> and <code>sitemap.xml</code> into the site folder.</td>
 </tr>
 <tr>
-<td><code>php bin/docs-site.php</code></td>
-<td>Turns every Markdown file under <code>docs/</code> into a committed, accessible, WayneUI-styled docs site under <code>site/docs/</code>, and fails CI when the committed pages are stale.</td>
+<td data-label="Tool"><code>php bin/<wbr>docs-site.<wbr>php</code></td>
+<td data-label="What it does">Turns every Markdown file under <code>docs/</code> into a committed, accessible, WayneUI-styled docs site under <code>site/docs/</code>, and fails CI when the committed pages are stale.</td>
 </tr>
 <tr>
-<td><code>php bin/mysql56-probe.php [--wait=SECONDS]</code></td>
-<td>Asks a live MySQL 5.6 whether the databases chapter tells the truth about it: runs every probe in <code>tools/Mysql56/Probes.php</code> against the server named by <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_DATABASE</code>, <code>DB_USERNAME</code> and <code>DB_PASSWORD</code>, in the session Laravel 13 opens, and prints <code>[OK]</code> or <code>[FAIL]</code> per probe. <code>--wait</code> retries the connection while the server starts. Needs <code>pdo_mysql</code>, not Composer. On an 8.4 server it judges each probe against its 8.4 answer. <code>scripts/mysql56-probe.sh</code> and <code>scripts/mysql56-probe.ps1</code> start <code>mysql:5.6.51</code> (or <code>mysql:8.4.13</code>) in Docker and run it; CI runs it in the <code>mysql56-probe</code> and <code>mysql84-probe</code> jobs.</td>
+<td data-label="Tool"><code>php bin/<wbr>mysql56-probe.<wbr>php [--wait=SECONDS]</code></td>
+<td data-label="What it does">Asks a live MySQL 5.6 whether the databases chapter tells the truth about it: runs every probe in <code>tools/<wbr>Mysql56/<wbr>Probes.<wbr>php</code> against the server named by <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_DATABASE</code>, <code>DB_USERNAME</code> and <code>DB_PASSWORD</code>, in the session Laravel 13 opens, and prints <code>[OK]</code> or <code>[FAIL]</code> per probe. <code>--wait</code> retries the connection while the server starts. Needs <code>pdo_mysql</code>, not Composer. On an 8.4 server it judges each probe against its 8.4 answer. <code>scripts/<wbr>mysql56-probe.<wbr>sh</code> and <code>scripts/<wbr>mysql56-probe.<wbr>ps1</code> start <code>mysql:5.6.51</code> (or <code>mysql:8.4.13</code>) in Docker and run it; CI runs it in the <code>mysql56-probe</code> and <code>mysql84-probe</code> jobs.</td>
 </tr>
 <tr>
-<td><code>php bin/framework-matrix.php plan [--out=&lt;file&gt;] [--offline=&lt;dir&gt;]</code></td>
-<td>Plans the framework x PHP matrix: reads each framework's Packagist p2 feed, takes the newest release of every major in <code>tools/FrameworkMatrix/frameworks.json</code>, and writes <code>build/framework-matrix/plan.json</code>, printing one line per cell in run order (<code>&lt;framework&gt; &lt;php line&gt; run|no</code>). <code>--offline</code> reads <code>&lt;dir&gt;/&lt;vendor&gt;--&lt;name&gt;.json</code> instead.</td>
+<td data-label="Tool"><code>php bin/<wbr>framework-matrix.<wbr>php plan [--out=&lt;file&gt;] [--offline=&lt;dir&gt;]</code></td>
+<td data-label="What it does">Plans the framework x PHP matrix: reads each framework's Packagist p2 feed, takes the newest release of every major in <code>tools/<wbr>FrameworkMatrix/<wbr>frameworks.<wbr>json</code>, and writes <code>build/<wbr>framework-matrix/<wbr>plan.<wbr>json</code>, printing one line per cell in run order (<code>&lt;framework&gt; &lt;php line&gt; run|no</code>). <code>--offline</code> reads <code>&lt;dir&gt;/<wbr>&lt;vendor&gt;--&lt;name&gt;.json</code> instead.</td>
 </tr>
 <tr>
-<td><code>php bin/framework-matrix.php report [--in=&lt;dir&gt;] [--images=&lt;file&gt;]</code></td>
-<td>Merges the plan and the cell results in <code>build/framework-matrix/</code> into <code>data/framework-php-tests.json</code> (a cell not run this time keeps its last result) and rewrites the table in <code>docs/guides/framework-php-tests.md</code>.</td>
+<td data-label="Tool"><code>php bin/<wbr>framework-matrix.<wbr>php report [--in=&lt;dir&gt;] [--images=&lt;file&gt;]</code></td>
+<td data-label="What it does">Merges the plan and the cell results in <code>build/<wbr>framework-matrix/</code> into <code>data/<wbr>framework-php-tests.<wbr>json</code> (a cell not run this time keeps its last result) and rewrites the table in <code>docs/<wbr>guides/<wbr>framework-php-tests.<wbr>md</code>.</td>
 </tr>
 <tr>
-<td><code>php bin/framework-matrix-cell.php --framework=&lt;id&gt; --php=&lt;line&gt; --out=&lt;file&gt; [--logs=&lt;dir&gt;]</code></td>
-<td>One cell, inside that PHP line's container: <code>composer create-project</code> of the official skeleton (no <code>--ignore-platform-reqs</code>), the skeleton's own tests, the built-in server and a GET of <code>/</code>, and a JSON result: <code>pass</code>, <code>pass-deprecations</code>, <code>fail</code> or <code>refused</code>, with versions, counts and first messages. Runs on PHP 8.0 and later. <code>scripts/framework-matrix.ps1</code> and <code>scripts/framework-matrix.sh</code> build the images and run every cell; see <a href="../guides/framework-php-tests.html">Our framework tests</a>.</td>
+<td data-label="Tool"><code>php bin/<wbr>framework-matrix-cell.<wbr>php --framework=&lt;id&gt; --php=&lt;line&gt; --out=&lt;file&gt; [--logs=&lt;dir&gt;]</code></td>
+<td data-label="What it does">One cell, inside that PHP line's container: <code>composer create-project</code> of the official skeleton (no <code>--ignore-platform-reqs</code>), the skeleton's own tests, the built-in server and a GET of <code>/</code>, and a JSON result: <code>pass</code>, <code>pass-deprecations</code>, <code>fail</code> or <code>refused</code>, with versions, counts and first messages. Runs on PHP 8.0 and later. <code>scripts/<wbr>framework-matrix.<wbr>ps1</code> and <code>scripts/<wbr>framework-matrix.<wbr>sh</code> build the images and run every cell; see <a href="../guides/framework-php-tests.html">Our framework tests</a>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -190,20 +190,20 @@
 </thead>
 <tbody>
 <tr>
-<td><code>0</code></td>
-<td>Nothing worth committing was written (and always <code>0</code> with <code>--dry-run</code>).</td>
+<td data-label="Code"><code>0</code></td>
+<td data-label="Meaning">Nothing worth committing was written (and always <code>0</code> with <code>--dry-run</code>).</td>
 </tr>
 <tr>
-<td><code>1</code></td>
-<td>A hard failure: unreadable policy, unwritable file, bad option.</td>
+<td data-label="Code"><code>1</code></td>
+<td data-label="Meaning">A hard failure: unreadable policy, unwritable file, bad option.</td>
 </tr>
 <tr>
-<td><code>3</code></td>
-<td>Something was written to <code>policy/policy.json</code> or <code>policy/sources.json</code>: tighten, neutral or loosen-warning changes, a loosen-fail released on proof (still reported as an alert by the policy robot), a first sighting in <code>policy/sources.json</code>, or a <code>--touch</code> heartbeat.</td>
+<td data-label="Code"><code>3</code></td>
+<td data-label="Meaning">Something was written to <code>policy/<wbr>policy.<wbr>json</code> or <code>policy/<wbr>sources.<wbr>json</code>: tighten, neutral or loosen-warning changes, a loosen-fail released on proof (still reported as an alert by the policy robot), a first sighting in <code>policy/<wbr>sources.<wbr>json</code>, or a <code>--touch</code> heartbeat.</td>
 </tr>
 <tr>
-<td><code>4</code></td>
-<td>Something was held or refused. Whatever could be written was written; the held or refused items stay out. The policy robot runs the gate on whatever was written, the same as for exit 3, and opens an <code>auto-alert</code> issue per held or refused item.</td>
+<td data-label="Code"><code>4</code></td>
+<td data-label="Meaning">Something was held or refused. Whatever could be written was written; the held or refused items stay out. The policy robot runs the gate on whatever was written, the same as for exit 3, and opens an <code>auto-alert</code> issue per held or refused item.</td>
 </tr>
 </tbody>
 </table></div>
@@ -218,12 +218,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>0</code></td>
-<td>Every handled outcome: nothing to do, the gate passed and the refresh was pushed to <code>main</code> (or nothing staged), the alert issues synced, or a dry run.</td>
+<td data-label="Code"><code>0</code></td>
+<td data-label="Meaning">Every handled outcome: nothing to do, the gate passed and the refresh was pushed to <code>main</code> (or nothing staged), the alert issues synced, or a dry run.</td>
 </tr>
 <tr>
-<td><code>1</code></td>
-<td>The refresher hard-failed or could not start, a required CI variable is missing (named in the output), the pipeline is not on the default branch, a git step or the push failed, the gate failed (the refresh went to <code>auto/policy-refresh</code> as a merge request), or the alert issues could not be synced. After a failed gate or push the alert issues still sync first.</td>
+<td data-label="Code"><code>1</code></td>
+<td data-label="Meaning">The refresher hard-failed or could not start, a required CI variable is missing (named in the output), the pipeline is not on the default branch, a git step or the push failed, the gate failed (the refresh went to <code>auto/<wbr>policy-refresh</code> as a merge request), or the alert issues could not be synced. After a failed gate or push the alert issues still sync first.</td>
 </tr>
 </tbody>
 </table></div>
@@ -237,16 +237,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>0</code></td>
-<td>Nothing to change (or <code>--dry-run</code> with nothing to change).</td>
+<td data-label="Code"><code>0</code></td>
+<td data-label="Meaning">Nothing to change (or <code>--dry-run</code> with nothing to change).</td>
 </tr>
 <tr>
-<td><code>1</code></td>
-<td>A feed could not be fetched or parsed.</td>
+<td data-label="Code"><code>1</code></td>
+<td data-label="Meaning">A feed could not be fetched or parsed.</td>
 </tr>
 <tr>
-<td><code>3</code></td>
-<td>The policy was updated (or <code>--dry-run</code> with changes to show). In CI the scheduled job is check-only: when the policy changed, the tool exits 3 and the job fails on the diff.</td>
+<td data-label="Code"><code>3</code></td>
+<td data-label="Meaning">The policy was updated (or <code>--dry-run</code> with changes to show). In CI the scheduled job is check-only: when the policy changed, the tool exits 3 and the job fails on the diff.</td>
 </tr>
 </tbody>
 </table></div>
@@ -260,16 +260,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>0</code></td>
-<td>Every probe answered as <code>handbook/databases.md</code> says (on 8.4, as its 8.4 answer says).</td>
+<td data-label="Code"><code>0</code></td>
+<td data-label="Meaning">Every probe answered as <code>handbook/<wbr>databases.<wbr>md</code> says (on 8.4, as its 8.4 answer says).</td>
 </tr>
 <tr>
-<td><code>1</code></td>
-<td>At least one probe disagreed; its <code>[FAIL]</code> line says what the server did instead. Fix the chapter or the probe, in one commit.</td>
+<td data-label="Code"><code>1</code></td>
+<td data-label="Meaning">At least one probe disagreed; its <code>[FAIL]</code> line says what the server did instead. Fix the chapter or the probe, in one commit.</td>
 </tr>
 <tr>
-<td><code>2</code></td>
-<td>It could not connect before <code>--wait</code> ran out, <code>pdo_mysql</code> is missing, or an argument is unknown.</td>
+<td data-label="Code"><code>2</code></td>
+<td data-label="Meaning">It could not connect before <code>--wait</code> ran out, <code>pdo_mysql</code> is missing, or an argument is unknown.</td>
 </tr>
 </tbody>
 </table></div>

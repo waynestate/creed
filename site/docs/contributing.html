@@ -8,10 +8,10 @@
 <meta name="description" content="How to build, test and release CREED, and where its data comes from, as printed in MAINTAINING.md.">
 <meta name="docs-version" content="0.1.15">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css">
-<link rel="stylesheet" href="../docs/theme/creed.css">
+<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../docs/theme/creed.css?v=fb2a73e91d">
 <link rel="alternate" type="text/markdown" href="contributing.md">
-<script src="../assets/docs.js" defer></script>
+<script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -56,28 +56,28 @@
 </thead>
 <tbody>
 <tr>
-<td>Install</td>
-<td><code>composer install</code></td>
+<td data-label="Task">Install</td>
+<td data-label="Command"><code>composer install</code></td>
 </tr>
 <tr>
-<td>All checks (what CI runs)</td>
-<td><code>composer ci</code></td>
+<td data-label="Task">All checks (what CI runs)</td>
+<td data-label="Command"><code>composer ci</code></td>
 </tr>
 <tr>
-<td>Only the tests</td>
-<td><code>composer test</code></td>
+<td data-label="Task">Only the tests</td>
+<td data-label="Command"><code>composer test</code></td>
 </tr>
 <tr>
-<td>Validate <code>policy.json</code>: every line dated or marked current, then its schema and its <code>minimum_patch</code> rules</td>
-<td><code>composer validate-policy</code></td>
+<td data-label="Task">Validate <code>policy.json</code>: every line dated or marked current, then its schema and its <code>minimum_patch</code> rules</td>
+<td data-label="Command"><code>composer validate-policy</code></td>
 </tr>
 <tr>
-<td>Lint the handbook</td>
-<td><code>composer lint-handbook</code></td>
+<td data-label="Task">Lint the handbook</td>
+<td data-label="Command"><code>composer lint-handbook</code></td>
 </tr>
 <tr>
-<td>Fix code style</td>
-<td><code>composer fix</code></td>
+<td data-label="Task">Fix code style</td>
+<td data-label="Command"><code>composer fix</code></td>
 </tr>
 </tbody>
 </table></div>

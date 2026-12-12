@@ -8,10 +8,10 @@
 <meta name="description" content="The framework x PHP matrix CREED runs itself: each Laravel, CakePHP and Slim major&#039;s official skeleton, created, tested and served on every PHP line its newest release allows, with the results in data/framework-php-tests.json.">
 <meta name="docs-version" content="0.1.15">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/creed.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/creed.css?v=fb2a73e91d">
 <link rel="alternate" type="text/markdown" href="framework-php-tests.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -66,24 +66,24 @@ first three distinct messages;</li>
 </thead>
 <tbody>
 <tr>
-<td><strong>pass</strong> (P)</td>
-<td>installed, tests passed, <code>/</code> answered 200, and PHP said nothing</td>
+<td data-label="Result"><strong>pass</strong> (P)</td>
+<td data-label="Meaning">installed, tests passed, <code>/</code> answered 200, and PHP said nothing</td>
 </tr>
 <tr>
-<td><strong>pass-deprecations</strong> (D)</td>
-<td>it works, but PHP printed deprecations or warnings; the footnote lists the first ones</td>
+<td data-label="Result"><strong>pass-deprecations</strong> (D)</td>
+<td data-label="Meaning">it works, but PHP printed deprecations or warnings; the footnote lists the first ones</td>
 </tr>
 <tr>
-<td><strong>fail</strong> (F)</td>
-<td>a step failed: the footnote names the step and its first error line</td>
+<td data-label="Result"><strong>fail</strong> (F)</td>
+<td data-label="Meaning">a step failed: the footnote names the step and its first error line</td>
 </tr>
 <tr>
-<td><strong>refused</strong> (R)</td>
-<td>Composer refused the PHP platform when it resolved the skeleton's dependencies</td>
+<td data-label="Result"><strong>refused</strong> (R)</td>
+<td data-label="Meaning">Composer refused the PHP platform when it resolved the skeleton's dependencies</td>
 </tr>
 <tr>
-<td><strong>not run</strong> (-)</td>
-<td>the release's <code>require.php</code> excludes the line</td>
+<td data-label="Result"><strong>not run</strong> (-)</td>
+<td data-label="Meaning">the release's <code>require.php</code> excludes the line</td>
 </tr>
 </tbody>
 </table></div>
@@ -109,64 +109,64 @@ have not passed shows as announced, not passed. The page reads this file from th
 </thead>
 <tbody>
 <tr>
-<td>Laravel 13 (13.43.0)</td>
-<td>- [1]</td>
-<td>- [2]</td>
-<td>- [3]</td>
-<td>P</td>
-<td>P</td>
-<td>P</td>
-<td>P</td>
+<td data-label="Framework">Laravel 13 (13.43.0)</td>
+<td data-label="PHP 8.0">- [1]</td>
+<td data-label="PHP 8.1">- [2]</td>
+<td data-label="PHP 8.2">- [3]</td>
+<td data-label="PHP 8.3">P</td>
+<td data-label="PHP 8.4">P</td>
+<td data-label="PHP 8.5">P</td>
+<td data-label="PHP 8.6">P</td>
 </tr>
 <tr>
-<td>Laravel 12 (12.73.0)</td>
-<td>- [4]</td>
-<td>- [5]</td>
-<td>P</td>
-<td>P</td>
-<td>P</td>
-<td>P</td>
-<td>F [6]</td>
+<td data-label="Framework">Laravel 12 (12.73.0)</td>
+<td data-label="PHP 8.0">- [4]</td>
+<td data-label="PHP 8.1">- [5]</td>
+<td data-label="PHP 8.2">P</td>
+<td data-label="PHP 8.3">P</td>
+<td data-label="PHP 8.4">P</td>
+<td data-label="PHP 8.5">P</td>
+<td data-label="PHP 8.6">F [6]</td>
 </tr>
 <tr>
-<td>CakePHP 5 (5.4.4)</td>
-<td>- [7]</td>
-<td>- [8]</td>
-<td>P</td>
-<td>P</td>
-<td>P</td>
-<td>P</td>
-<td>P</td>
+<td data-label="Framework">CakePHP 5 (5.4.4)</td>
+<td data-label="PHP 8.0">- [7]</td>
+<td data-label="PHP 8.1">- [8]</td>
+<td data-label="PHP 8.2">P</td>
+<td data-label="PHP 8.3">P</td>
+<td data-label="PHP 8.4">P</td>
+<td data-label="PHP 8.5">P</td>
+<td data-label="PHP 8.6">P</td>
 </tr>
 <tr>
-<td>CakePHP 4 (4.6.6)</td>
-<td>R [9]</td>
-<td>P</td>
-<td>P</td>
-<td>P</td>
-<td>R [10]</td>
-<td>R [11]</td>
-<td>R [12]</td>
+<td data-label="Framework">CakePHP 4 (4.6.6)</td>
+<td data-label="PHP 8.0">R [9]</td>
+<td data-label="PHP 8.1">P</td>
+<td data-label="PHP 8.2">P</td>
+<td data-label="PHP 8.3">P</td>
+<td data-label="PHP 8.4">R [10]</td>
+<td data-label="PHP 8.5">R [11]</td>
+<td data-label="PHP 8.6">R [12]</td>
 </tr>
 <tr>
-<td>Slim 4 (4.15.3)</td>
-<td>P</td>
-<td>P</td>
-<td>P</td>
-<td>P</td>
-<td>D [13]</td>
-<td>D [14]</td>
-<td>- [15]</td>
+<td data-label="Framework">Slim 4 (4.15.3)</td>
+<td data-label="PHP 8.0">P</td>
+<td data-label="PHP 8.1">P</td>
+<td data-label="PHP 8.2">P</td>
+<td data-label="PHP 8.3">P</td>
+<td data-label="PHP 8.4">D [13]</td>
+<td data-label="PHP 8.5">D [14]</td>
+<td data-label="PHP 8.6">- [15]</td>
 </tr>
 <tr>
-<td>Slim 3 (3.13.1)</td>
-<td>- [16]</td>
-<td>P</td>
-<td>P</td>
-<td>P</td>
-<td>P</td>
-<td>P</td>
-<td>D [17]</td>
+<td data-label="Framework">Slim 3 (3.13.1)</td>
+<td data-label="PHP 8.0">- [16]</td>
+<td data-label="PHP 8.1">P</td>
+<td data-label="PHP 8.2">P</td>
+<td data-label="PHP 8.3">P</td>
+<td data-label="PHP 8.4">P</td>
+<td data-label="PHP 8.5">P</td>
+<td data-label="PHP 8.6">D [17]</td>
 </tr>
 </tbody>
 </table></div>
@@ -200,39 +200,39 @@ have not passed shows as announced, not passed. The page reads this file from th
 </thead>
 <tbody>
 <tr>
-<td>8.0</td>
-<td>8.0.30</td>
-<td><code>php:8.0-cli@sha256:0569e384b9064c04dec55dc6e41be41b494a878dfbb6577a7d76bd50cfd5bc00</code></td>
+<td data-label="PHP line">8.0</td>
+<td data-label="Patch">8.0.30</td>
+<td data-label="Image"><code>php:<wbr>8.0-cli@sha256:<wbr>0569e384b9064c04<wbr>dec55dc6e41be41b<wbr>494a878dfbb6577a<wbr>7d76bd50cfd5bc00</code></td>
 </tr>
 <tr>
-<td>8.1</td>
-<td>8.1.34</td>
-<td><code>php:8.1-cli@sha256:76e563191d1ade120313a8736df24154d21da5155c0756f147c0b01bd19d9087</code></td>
+<td data-label="PHP line">8.1</td>
+<td data-label="Patch">8.1.34</td>
+<td data-label="Image"><code>php:<wbr>8.1-cli@sha256:<wbr>76e563191d1ade12<wbr>0313a8736df24154<wbr>d21da5155c0756f1<wbr>47c0b01bd19d9087</code></td>
 </tr>
 <tr>
-<td>8.2</td>
-<td>8.2.36</td>
-<td><code>php:8.2-cli@sha256:842748bc4526d4c3c56501fd314e2d75d1005e8a45b7a40f9768ee820df0a6d6</code></td>
+<td data-label="PHP line">8.2</td>
+<td data-label="Patch">8.2.36</td>
+<td data-label="Image"><code>php:<wbr>8.2-cli@sha256:<wbr>842748bc4526d4c3<wbr>c56501fd314e2d75<wbr>d1005e8a45b7a40f<wbr>9768ee820df0a6d6</code></td>
 </tr>
 <tr>
-<td>8.3</td>
-<td>8.3.37</td>
-<td><code>php:8.3-cli@sha256:f14261a8cdb7f28b2ec45798c256b744c3ab6a6dd8598206b028c1efb7f76d15</code></td>
+<td data-label="PHP line">8.3</td>
+<td data-label="Patch">8.3.37</td>
+<td data-label="Image"><code>php:<wbr>8.3-cli@sha256:<wbr>f14261a8cdb7f28b<wbr>2ec45798c256b744<wbr>c3ab6a6dd8598206<wbr>b028c1efb7f76d15</code></td>
 </tr>
 <tr>
-<td>8.4</td>
-<td>8.4.28</td>
-<td><code>php:8.4-cli@sha256:6b13a8678b38ca38e4e3950be57b664ed8c8706131a0586111f68792aede4c58</code></td>
+<td data-label="PHP line">8.4</td>
+<td data-label="Patch">8.4.28</td>
+<td data-label="Image"><code>php:<wbr>8.4-cli@sha256:<wbr>6b13a8678b38ca38<wbr>e4e3950be57b664e<wbr>d8c8706131a05861<wbr>11f68792aede4c58</code></td>
 </tr>
 <tr>
-<td>8.5</td>
-<td>8.5.13</td>
-<td><code>php:8.5-cli@sha256:f324fcb4dc009ac0470a7d614cd122499dcee3ca47a9bab620fc14c0eb759ba2</code></td>
+<td data-label="PHP line">8.5</td>
+<td data-label="Patch">8.5.13</td>
+<td data-label="Image"><code>php:<wbr>8.5-cli@sha256:<wbr>f324fcb4dc009ac0<wbr>470a7d614cd12249<wbr>9dcee3ca47a9bab6<wbr>20fc14c0eb759ba2</code></td>
 </tr>
 <tr>
-<td>8.6</td>
-<td>8.6.0</td>
-<td><code>php:8.6-cli@sha256:d84acf3155d907afaa5afa9b9457c5f12016b6dc7ade84659f40cdc505cc087d</code></td>
+<td data-label="PHP line">8.6</td>
+<td data-label="Patch">8.6.0</td>
+<td data-label="Image"><code>php:<wbr>8.6-cli@sha256:<wbr>d84acf3155d907af<wbr>aa5afa9b9457c5f1<wbr>2016b6dc7ade8465<wbr>9f40cdc505cc087d</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -263,16 +263,16 @@ A partial run replaces only the cells it ran.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>CREED_MATRIX_COMPOSER_CACHE</code></td>
-<td>the Composer cache volume every cell mounts (default <code>stack-composer-cache</code>)</td>
+<td data-label="Variable"><code>CREED_<wbr>MATRIX_<wbr>COMPOSER_<wbr>CACHE</code></td>
+<td data-label="What it does">the Composer cache volume every cell mounts (default <code>stack-composer-cache</code>)</td>
 </tr>
 <tr>
-<td><code>CREED_MATRIX_LOCK</code></td>
-<td>a lock file shared with other container jobs on the same computer: created holding the script's pid before every <code>docker run</code> or <code>docker build</code> and deleted after; a lock whose pid is gone is cleared</td>
+<td data-label="Variable"><code>CREED_<wbr>MATRIX_<wbr>LOCK</code></td>
+<td data-label="What it does">a lock file shared with other container jobs on the same computer: created holding the script's pid before every <code>docker run</code> or <code>docker build</code> and deleted after; a lock whose pid is gone is cleared</td>
 </tr>
 <tr>
-<td><code>CREED_MATRIX_MAX_COMMIT</code></td>
-<td>Windows only: hold before each container while the commit charge is at or above this percent (default 72; 0 turns it off)</td>
+<td data-label="Variable"><code>CREED_<wbr>MATRIX_<wbr>MAX_<wbr>COMMIT</code></td>
+<td data-label="What it does">Windows only: hold before each container while the commit charge is at or above this percent (default 72; 0 turns it off)</td>
 </tr>
 </tbody>
 </table></div>

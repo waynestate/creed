@@ -8,10 +8,10 @@
 <meta name="description" content="How bin/refresh-policy.php keeps every support date, patch and new line tied to a canonical source, with its change classes and exit codes.">
 <meta name="docs-version" content="0.1.15">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/creed.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/creed.css?v=fb2a73e91d">
 <link rel="alternate" type="text/markdown" href="policy-refresh.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -57,29 +57,29 @@
 </thead>
 <tbody>
 <tr>
-<td><code>tighten</code></td>
-<td>a date moves earlier, or a <code>current</code> line gets its first end date</td>
-<td>written</td>
+<td data-label="Class"><code>tighten</code></td>
+<td data-label="What it is">a date moves earlier, or a <code>current</code> line gets its first end date</td>
+<td data-label="What happens">written</td>
 </tr>
 <tr>
-<td><code>neutral</code></td>
-<td>a new <code>latest_patch</code>, or a new line above every listed line</td>
-<td>written</td>
+<td data-label="Class"><code>neutral</code></td>
+<td data-label="What it is">a new <code>latest_patch</code>, or a new line above every listed line</td>
+<td data-label="What happens">written</td>
 </tr>
 <tr>
-<td><code>loosen-warning</code></td>
-<td><code>active_until</code> moves later (a warning tier, never a failure)</td>
-<td>written</td>
+<td data-label="Class"><code>loosen-warning</code></td>
+<td data-label="What it is"><code>active_until</code> moves later (a warning tier, never a failure)</td>
+<td data-label="What happens">written</td>
 </tr>
 <tr>
-<td><code>loosen-fail</code></td>
-<td><code>security_until</code> moves later, or an EOL line would be supported again</td>
-<td>held, unless two independent sources agree (php.net and endoflife.date for PHP, schedule.json and endoflife.date for Node) or <code>policy/sources.json</code> shows the same value from the same source for 14 days</td>
+<td data-label="Class"><code>loosen-fail</code></td>
+<td data-label="What it is"><code>security_until</code> moves later, or an EOL line would be supported again</td>
+<td data-label="What happens">held, unless two independent sources agree (php.net and endoflife.date for PHP, schedule.json and endoflife.date for Node) or <code>policy/<wbr>sources.<wbr>json</code> shows the same value from the same source for 14 days</td>
 </tr>
 <tr>
-<td><code>refused</code></td>
-<td>removing a line or a date, or any change to <code>tools</code> or <code>rules</code></td>
-<td>never automatic; reported (a Composer minimum on an EOL line shows up here)</td>
+<td data-label="Class"><code>refused</code></td>
+<td data-label="What it is">removing a line or a date, or any change to <code>tools</code> or <code>rules</code></td>
+<td data-label="What happens">never automatic; reported (a Composer minimum on an EOL line shows up here)</td>
 </tr>
 </tbody>
 </table></div>

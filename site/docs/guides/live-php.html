@@ -8,10 +8,10 @@
 <meta name="description" content="How /php reads the PHP lifecycle live from php.net, php-src, the php.net wiki, endoflife.date, Packagist, Laravel&#039;s support table and CREED&#039;s own framework tests, what it shows (every release&#039;s timeline included), and what happens when a source is down.">
 <meta name="docs-version" content="0.1.15">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/creed.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/creed.css?v=fb2a73e91d">
 <link rel="alternate" type="text/markdown" href="live-php.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -62,59 +62,59 @@ the evening before a security release.</p>
 </thead>
 <tbody>
 <tr>
-<td>php.net <code>releases/states.php</code></td>
-<td>every branch, its state, its release, active support and security support dates</td>
-<td>server</td>
+<td data-label="Source">php.net <code>releases/states.php</code></td>
+<td data-label="What it gives the page">every branch, its state, its release, active support and security support dates</td>
+<td data-label="Read by">server</td>
 </tr>
 <tr>
-<td>php.net <code>releases/active.php</code></td>
-<td>the newest release of each supported branch, its date, whether it is a security release</td>
-<td>server</td>
+<td data-label="Source">php.net <code>releases/active.php</code></td>
+<td data-label="What it gives the page">the newest release of each supported branch, its date, whether it is a security release</td>
+<td data-label="Read by">server</td>
 </tr>
 <tr>
-<td>php.net <code>feed.atom</code></td>
-<td>&quot;Released!&quot; posts, and the &quot;Upcoming ... Security Release&quot; notices with their schedule</td>
-<td>server</td>
+<td data-label="Source">php.net <code>feed.atom</code></td>
+<td data-label="What it gives the page">&quot;Released!&quot; posts, and the &quot;Upcoming ... Security Release&quot; notices with their schedule</td>
+<td data-label="Read by">server</td>
 </tr>
 <tr>
-<td>php-src tags (GitHub <code>git/matching-refs</code>)</td>
-<td>final tags not yet announced, and release candidates</td>
-<td>server, browser</td>
+<td data-label="Source">php-src tags (GitHub <code>git/matching-refs</code>)</td>
+<td data-label="What it gives the page">final tags not yet announced, and release candidates</td>
+<td data-label="Read by">server, browser</td>
 </tr>
 <tr>
-<td>php-src master <code>main/php_version.h</code></td>
-<td>the version master is building (<code>8.7.0-dev</code>): the next line in development</td>
-<td>server</td>
+<td data-label="Source">php-src master <code>main/php_version.h</code></td>
+<td data-label="What it gives the page">the version master is building (<code>8.7.0-dev</code>): the next line in development</td>
+<td data-label="Read by">server</td>
 </tr>
 <tr>
-<td>php.net wiki <code>todo</code> index (raw export)</td>
-<td>which release pages exist: <code>todo:php86</code>, <code>todo:php85</code> and so on back to 5.2</td>
-<td>server</td>
+<td data-label="Source">php.net wiki <code>todo</code> index (raw export)</td>
+<td data-label="What it gives the page">which release pages exist: <code>todo:php86</code>, <code>todo:php85</code> and so on back to 5.2</td>
+<td data-label="Read by">server</td>
 </tr>
 <tr>
-<td>php.net wiki <code>todo/phpNN</code> (raw export)</td>
-<td>each release's timetable: alphas, betas, RCs, freezes, GA, skipped steps and their Announce links</td>
-<td>server</td>
+<td data-label="Source">php.net wiki <code>todo/phpNN</code> (raw export)</td>
+<td data-label="What it gives the page">each release's timetable: alphas, betas, RCs, freezes, GA, skipped steps and their Announce links</td>
+<td data-label="Read by">server</td>
 </tr>
 <tr>
-<td>endoflife.date <code>api/v1/products/php</code></td>
-<td>a cross-check of the dates; the branch list when php.net is down</td>
-<td>server, browser</td>
+<td data-label="Source">endoflife.date <code>api/v1/products/php</code></td>
+<td data-label="What it gives the page">a cross-check of the dates; the branch list when php.net is down</td>
+<td data-label="Read by">server, browser</td>
 </tr>
 <tr>
-<td>Packagist <code>p2</code> metadata</td>
-<td><code>require.php</code> of the newest release of each framework's two newest majors</td>
-<td>server</td>
+<td data-label="Source">Packagist <code>p2</code> metadata</td>
+<td data-label="What it gives the page"><code>require.php</code> of the newest release of each framework's two newest majors</td>
+<td data-label="Read by">server</td>
 </tr>
 <tr>
-<td>Laravel's <code>releases.md</code> in laravel/docs, on the newest major's branch (<code>raw.githubusercontent.com</code>)</td>
-<td>the Support Policy table: the PHP lines Laravel announces for each major (Laravel 13: 8.3 - 8.5)</td>
-<td>server</td>
+<td data-label="Source">Laravel's <code>releases.md</code> in laravel/docs, on the newest major's branch (<code>raw.githubusercontent.com</code>)</td>
+<td data-label="What it gives the page">the Support Policy table: the PHP lines Laravel announces for each major (Laravel 13: 8.3 - 8.5)</td>
+<td data-label="Read by">server</td>
 </tr>
 <tr>
-<td><code>data/framework-php-tests.json</code> in the deployed tree</td>
-<td>CREED's own test of each framework's official skeleton on each PHP line Composer allows (<a href="framework-php-tests.html">Our framework tests</a>)</td>
-<td>server</td>
+<td data-label="Source"><code>data/framework-php-tests.json</code> in the deployed tree</td>
+<td data-label="What it gives the page">CREED's own test of each framework's official skeleton on each PHP line Composer allows (<a href="framework-php-tests.html">Our framework tests</a>)</td>
+<td data-label="Read by">server</td>
 </tr>
 </tbody>
 </table></div>
@@ -201,29 +201,29 @@ PHP 8.6 to the CI matrix&quot; without saying it supports 8.6. So each cell join
 </thead>
 <tbody>
 <tr>
-<td><strong>Supported</strong> (<code>supported</code>)</td>
-<td>Laravel announced the line AND our own test of the official skeleton passed on it, with or without deprecations</td>
-<td>the filled cloth disc, &quot;Supported: announced and passed our test&quot;</td>
+<td data-label="State"><strong>Supported</strong> (<code>supported</code>)</td>
+<td data-label="When">Laravel announced the line AND our own test of the official skeleton passed on it, with or without deprecations</td>
+<td data-label="On the page">the filled cloth disc, &quot;Supported: announced and passed our test&quot;</td>
 </tr>
 <tr>
-<td><strong>Announced, not passed</strong> (<code>announced-untested</code>)</td>
-<td>Laravel announced the line, but our test is missing, failed or was refused; the cell's title says which</td>
-<td>an empty solid ring in the same cloth, &quot;Announced, not passed our test yet&quot;</td>
+<td data-label="State"><strong>Announced, not passed</strong> (<code>announced-untested</code>)</td>
+<td data-label="When">Laravel announced the line, but our test is missing, failed or was refused; the cell's title says which</td>
+<td data-label="On the page">an empty solid ring in the same cloth, &quot;Announced, not passed our test yet&quot;</td>
 </tr>
 <tr>
-<td><strong>Allowed</strong> (<code>allowed</code>)</td>
-<td>Composer allows the line and Laravel's table does not announce it (Laravel 13 and 12 on 8.6, today)</td>
-<td>a dashed pencil ring, &quot;Allowed by Composer, support not announced&quot;</td>
+<td data-label="State"><strong>Allowed</strong> (<code>allowed</code>)</td>
+<td data-label="When">Composer allows the line and Laravel's table does not announce it (Laravel 13 and 12 on 8.6, today)</td>
+<td data-label="On the page">a dashed pencil ring, &quot;Allowed by Composer, support not announced&quot;</td>
 </tr>
 <tr>
-<td><strong>Unknown</strong> (<code>unknown</code>)</td>
-<td>Composer allows the line and there is no announcement a server can read: CakePHP and Slim always, Laravel when its table cannot be read</td>
-<td>a dashed square with a question mark, &quot;Allowed by Composer, support not published in a readable form&quot;</td>
+<td data-label="State"><strong>Unknown</strong> (<code>unknown</code>)</td>
+<td data-label="When">Composer allows the line and there is no announcement a server can read: CakePHP and Slim always, Laravel when its table cannot be read</td>
+<td data-label="On the page">a dashed square with a question mark, &quot;Allowed by Composer, support not published in a readable form&quot;</td>
 </tr>
 <tr>
-<td><strong>No</strong> (<code>no</code>)</td>
-<td><code>require.php</code> refuses the line, whatever anyone announced or tested</td>
-<td>a cross, &quot;Not allowed&quot;</td>
+<td data-label="State"><strong>No</strong> (<code>no</code>)</td>
+<td data-label="When"><code>require.php</code> refuses the line, whatever anyone announced or tested</td>
+<td data-label="On the page">a cross, &quot;Not allowed&quot;</td>
 </tr>
 </tbody>
 </table></div>

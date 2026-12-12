@@ -8,10 +8,10 @@
 <meta name="description" content="The shape of policy/policy.json: the support dates for PHP, Laravel, Node, MySQL, Vue and Inertia, plus the rules every check runs against, guarded by a schema.">
 <meta name="docs-version" content="0.1.15">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/creed.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/creed.css?v=fb2a73e91d">
 <link rel="alternate" type="text/markdown" href="policy-format.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -55,39 +55,39 @@
 </thead>
 <tbody>
 <tr>
-<td><code>schema_version</code></td>
-<td>integer</td>
-<td>Must be exactly <code>1</code>. Required.</td>
+<td data-label="Name"><code>schema_version</code></td>
+<td data-label="Type">integer</td>
+<td data-label="What the schema states">Must be exactly <code>1</code>. Required.</td>
 </tr>
 <tr>
-<td><code>refreshed_on</code></td>
-<td>string</td>
-<td>A date in <code>YYYY-MM-DD</code> form. Optional.</td>
+<td data-label="Name"><code>refreshed_on</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states">A date in <code>YYYY-MM-DD</code> form. Optional.</td>
 </tr>
 <tr>
-<td><code>components</code></td>
-<td>object</td>
-<td>At least one entry. Each entry is a component holding a <code>versions</code> object, and nothing else. Required.</td>
+<td data-label="Name"><code>components</code></td>
+<td data-label="Type">object</td>
+<td data-label="What the schema states">At least one entry. Each entry is a component holding a <code>versions</code> object, and nothing else. Required.</td>
 </tr>
 <tr>
-<td><code>tools</code></td>
-<td>object</td>
-<td>Maps tool names to a minimum version each, and optionally a release cooldown. Optional.</td>
+<td data-label="Name"><code>tools</code></td>
+<td data-label="Type">object</td>
+<td data-label="What the schema states">Maps tool names to a minimum version each, and optionally a release cooldown. Optional.</td>
 </tr>
 <tr>
-<td><code>sessions</code></td>
-<td>object</td>
-<td>Records the session lifetimes the stack sets elsewhere: SESAME in minutes (<code>sesame.idle_minutes</code>, <code>sesame.absolute_minutes</code>) and the Drawbridge gateway in seconds (<code>gateway.idle_seconds</code>, <code>gateway.session_seconds</code>), each entry carrying a <code>source</code> that names the file in that repo where the default is set. Optional.</td>
+<td data-label="Name"><code>sessions</code></td>
+<td data-label="Type">object</td>
+<td data-label="What the schema states">Records the session lifetimes the stack sets elsewhere: SESAME in minutes (<code>sesame.<wbr>idle_<wbr>minutes</code>, <code>sesame.<wbr>absolute_<wbr>minutes</code>) and the Drawbridge gateway in seconds (<code>gateway.<wbr>idle_<wbr>seconds</code>, <code>gateway.<wbr>session_<wbr>seconds</code>), each entry carrying a <code>source</code> that names the file in that repo where the default is set. Optional.</td>
 </tr>
 <tr>
-<td><code>rules</code></td>
-<td>object</td>
-<td>The rules every check runs against. Required.</td>
+<td data-label="Name"><code>rules</code></td>
+<td data-label="Type">object</td>
+<td data-label="What the schema states">The rules every check runs against. Required.</td>
 </tr>
 <tr>
-<td><code>gate</code></td>
-<td>object</td>
-<td>The deploy-gate stage of each PROCTOR check, with the date each stage starts. Optional.</td>
+<td data-label="Name"><code>gate</code></td>
+<td data-label="Type">object</td>
+<td data-label="What the schema states">The deploy-gate stage of each PROCTOR check, with the date each stage starts. Optional.</td>
 </tr>
 </tbody>
 </table></div>
@@ -103,44 +103,44 @@
 </thead>
 <tbody>
 <tr>
-<td><code>released</code></td>
-<td>string</td>
-<td>A date. Optional.</td>
+<td data-label="Name"><code>released</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states">A date. Optional.</td>
 </tr>
 <tr>
-<td><code>active_until</code></td>
-<td>string</td>
-<td>A date. Optional.</td>
+<td data-label="Name"><code>active_until</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states">A date. Optional.</td>
 </tr>
 <tr>
-<td><code>security_until</code></td>
-<td>string</td>
-<td>A date. Required on every line except one marked <code>&quot;current&quot;: true</code>, where it must be absent.</td>
+<td data-label="Name"><code>security_until</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states">A date. Required on every line except one marked <code>&quot;current&quot;: true</code>, where it must be absent.</td>
 </tr>
 <tr>
-<td><code>latest_patch</code></td>
-<td>string</td>
-<td>Any string. Optional.</td>
+<td data-label="Name"><code>latest_patch</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states">Any string. Optional.</td>
 </tr>
 <tr>
-<td><code>latest_patch_checked</code></td>
-<td>string</td>
-<td>A date. Optional.</td>
+<td data-label="Name"><code>latest_patch_checked</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states">A date. Optional.</td>
 </tr>
 <tr>
-<td><code>current</code></td>
-<td>boolean</td>
-<td>Marks the line as current. Optional.</td>
+<td data-label="Name"><code>current</code></td>
+<td data-label="Type">boolean</td>
+<td data-label="What the schema states">Marks the line as current. Optional.</td>
 </tr>
 <tr>
-<td><code>requires</code></td>
-<td>object</td>
-<td>May hold <code>php</code> (an object with required <code>min</code> and <code>max</code>, each a version string matching <code>^\d+(\.\d+)*$</code>) and <code>mysql</code> and <code>mariadb</code> (each a version string matching the same pattern), and nothing else. Optional. The bundled policy fills it for the Laravel lines, from Laravel's release notes and database pages.</td>
+<td data-label="Name"><code>requires</code></td>
+<td data-label="Type">object</td>
+<td data-label="What the schema states">May hold <code>php</code> (an object with required <code>min</code> and <code>max</code>, each a version string matching <code>^\d+(\.\d+)*$</code>) and <code>mysql</code> and <code>mariadb</code> (each a version string matching the same pattern), and nothing else. Optional. The bundled policy fills it for the Laravel lines, from Laravel's release notes and database pages.</td>
 </tr>
 <tr>
-<td><code>images</code></td>
-<td>object</td>
-<td>May hold <code>citadel</code>, <code>docker</code>, <code>openshift</code> and <code>coolify</code>, each a non-empty string. Optional. Today <code>docker</code> is filled for PHP 8.3 to 8.6; the other keys are not filled.</td>
+<td data-label="Name"><code>images</code></td>
+<td data-label="Type">object</td>
+<td data-label="What the schema states">May hold <code>citadel</code>, <code>docker</code>, <code>openshift</code> and <code>coolify</code>, each a non-empty string. Optional. Today <code>docker</code> is filled for PHP 8.3 to 8.6; the other keys are not filled.</td>
 </tr>
 </tbody>
 </table></div>
@@ -157,14 +157,14 @@
 </thead>
 <tbody>
 <tr>
-<td><code>minimum</code></td>
-<td>string</td>
-<td>Matches <code>^\d+\.\d+\.\d+$</code>, a major.minor.patch version. Required inside each tool.</td>
+<td data-label="Name"><code>minimum</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states">Matches <code>^\d+\.\d+\.\d+$</code>, a major.minor.patch version. Required inside each tool.</td>
 </tr>
 <tr>
-<td><code>cooldown</code></td>
-<td>object</td>
-<td>Optional. <code>period</code> (required) is a duration such as <code>3 days</code> (a whole number, then hour, day or week, singular or plural); <code>ignore</code> is an optional list of package patterns that skip the wait. The bundled policy sets Composer's to <code>3 days</code>, ignoring <code>waynestate/*</code>.</td>
+<td data-label="Name"><code>cooldown</code></td>
+<td data-label="Type">object</td>
+<td data-label="What the schema states">Optional. <code>period</code> (required) is a duration such as <code>3 days</code> (a whole number, then hour, day or week, singular or plural); <code>ignore</code> is an optional list of package patterns that skip the wait. The bundled policy sets Composer's to <code>3 days</code>, ignoring <code>waynestate/*</code>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -181,39 +181,39 @@ before them still validates, and the reader answers the stack's default for a mi
 </thead>
 <tbody>
 <tr>
-<td><code>audit_severity_threshold</code></td>
-<td>string</td>
-<td>Required. The bundled policy says <code>high</code>.</td>
+<td data-label="Name"><code>audit_severity_threshold</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states">Required. The bundled policy says <code>high</code>.</td>
 </tr>
 <tr>
-<td><code>banned_constraints</code></td>
-<td>array of strings</td>
-<td>Required. The bundled policy bans <code>dev-*</code> and <code>*</code>.</td>
+<td data-label="Name"><code>banned_constraints</code></td>
+<td data-label="Type">array of strings</td>
+<td data-label="What the schema states">Required. The bundled policy bans <code>dev-*</code> and <code>*</code>.</td>
 </tr>
 <tr>
-<td><code>eol_grace_days</code></td>
-<td>integer</td>
-<td>Minimum <code>0</code>. Required. The bundled policy says 90.</td>
+<td data-label="Name"><code>eol_grace_days</code></td>
+<td data-label="Type">integer</td>
+<td data-label="What the schema states">Minimum <code>0</code>. Required. The bundled policy says 90.</td>
 </tr>
 <tr>
-<td><code>abandoned_packages</code></td>
-<td>string</td>
-<td><code>ignore</code>, <code>report</code> or <code>fail</code>: Composer's own <code>audit.abandoned</code> setting. Optional; <code>abandonedPackages()</code> answers <code>fail</code> without it, Composer's default since 2.7.</td>
+<td data-label="Name"><code>abandoned_packages</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states"><code>ignore</code>, <code>report</code> or <code>fail</code>: Composer's own <code>audit.abandoned</code> setting. Optional; <code>abandonedPackages()</code> answers <code>fail</code> without it, Composer's default since 2.7.</td>
 </tr>
 <tr>
-<td><code>override_max_days</code></td>
-<td>integer</td>
-<td>Minimum <code>1</code>: the longest an override may run, in days past the day PROCTOR runs. Optional; <code>overrideMaxDays()</code> answers 90 without it.</td>
+<td data-label="Name"><code>override_max_days</code></td>
+<td data-label="Type">integer</td>
+<td data-label="What the schema states">Minimum <code>1</code>: the longest an override may run, in days past the day PROCTOR runs. Optional; <code>overrideMaxDays()</code> answers 90 without it.</td>
 </tr>
 <tr>
-<td><code>override_self_approval</code></td>
-<td>string</td>
-<td><code>warn</code> or <code>fail</code>: what PROCTOR does when an override's <code>approved_by</code> names its own author, or the author cannot be read. Optional; <code>overrideSelfApproval()</code> answers <code>warn</code> without it.</td>
+<td data-label="Name"><code>override_self_approval</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states"><code>warn</code> or <code>fail</code>: what PROCTOR does when an override's <code>approved_by</code> names its own author, or the author cannot be read. Optional; <code>overrideSelfAppr<wbr>oval()</code> answers <code>warn</code> without it.</td>
 </tr>
 <tr>
-<td><code>fix_within_days</code></td>
-<td>object</td>
-<td>Optional. Maps <code>critical</code>, <code>high</code>, <code>medium</code> and <code>low</code> (at least one, no other keys) to whole days, minimum <code>1</code>: how long an app has to ship a fix once <code>composer audit</code> reports an advisory of that severity. <code>fixWithinDays()</code> answers null for a severity with no entry. The bundled policy states none yet; the maintainers choose the numbers.</td>
+<td data-label="Name"><code>fix_within_days</code></td>
+<td data-label="Type">object</td>
+<td data-label="What the schema states">Optional. Maps <code>critical</code>, <code>high</code>, <code>medium</code> and <code>low</code> (at least one, no other keys) to whole days, minimum <code>1</code>: how long an app has to ship a fix once <code>composer audit</code> reports an advisory of that severity. <code>fixWithinDays()</code> answers null for a severity with no entry. The bundled policy states none yet; the maintainers choose the numbers.</td>
 </tr>
 </tbody>
 </table></div>
@@ -230,14 +230,14 @@ block last, each from a stated date. <code>gateStage($checkId, $on)</code> reads
 </thead>
 <tbody>
 <tr>
-<td><code>default_stage</code></td>
-<td>string</td>
-<td><code>report</code>, <code>warn</code> or <code>block</code>: the stage of a check with no entry in <code>stages</code> that applies yet. Optional; <code>block</code> without it, so a policy shaped before stages existed keeps today's gate.</td>
+<td data-label="Name"><code>default_stage</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states"><code>report</code>, <code>warn</code> or <code>block</code>: the stage of a check with no entry in <code>stages</code> that applies yet. Optional; <code>block</code> without it, so a policy shaped before stages existed keeps today's gate.</td>
 </tr>
 <tr>
-<td><code>stages</code></td>
-<td>object</td>
-<td>Maps a check ID (<code>^[a-z0-9-]+$</code>) to a list of at least one <code>{&quot;stage&quot;, &quot;from&quot;}</code> entry, both required; <code>from</code> is a <code>YYYY-MM-DD</code> date. The entry with the latest <code>from</code> on or before the run date wins. Optional.</td>
+<td data-label="Name"><code>stages</code></td>
+<td data-label="Type">object</td>
+<td data-label="What the schema states">Maps a check ID (<code>^[a-z0-9-]+$</code>) to a list of at least one <code>{&quot;stage&quot;, &quot;from&quot;}</code> entry, both required; <code>from</code> is a <code>YYYY-MM-DD</code> date. The entry with the latest <code>from</code> on or before the run date wins. Optional.</td>
 </tr>
 </tbody>
 </table></div>
@@ -255,14 +255,14 @@ at one place; nothing in CREED enforces them.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>sesame</code></td>
-<td>object</td>
-<td><code>idle_minutes</code> and <code>absolute_minutes</code> (integers, minimum <code>1</code>) and <code>source</code> (the file in SESAME that sets the default), all required. The bundled policy says 120 and 720.</td>
+<td data-label="Name"><code>sesame</code></td>
+<td data-label="Type">object</td>
+<td data-label="What the schema states"><code>idle_minutes</code> and <code>absolute_<wbr>minutes</code> (integers, minimum <code>1</code>) and <code>source</code> (the file in SESAME that sets the default), all required. The bundled policy says 120 and 720.</td>
 </tr>
 <tr>
-<td><code>gateway</code></td>
-<td>object</td>
-<td><code>idle_seconds</code> and <code>session_seconds</code> (integers, minimum <code>1</code>) and <code>source</code> (the file in Drawbridge that sets the default), all required. The bundled policy says 3600 and 28800.</td>
+<td data-label="Name"><code>gateway</code></td>
+<td data-label="Type">object</td>
+<td data-label="What the schema states"><code>idle_seconds</code> and <code>session_seconds</code> (integers, minimum <code>1</code>) and <code>source</code> (the file in Drawbridge that sets the default), all required. The bundled policy says 3600 and 28800.</td>
 </tr>
 </tbody>
 </table></div>
@@ -278,19 +278,19 @@ at one place; nothing in CREED enforces them.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>schema_version</code></td>
-<td>integer</td>
-<td>Must be exactly <code>1</code>. Required.</td>
+<td data-label="Name"><code>schema_version</code></td>
+<td data-label="Type">integer</td>
+<td data-label="What the schema states">Must be exactly <code>1</code>. Required.</td>
 </tr>
 <tr>
-<td><code>updated_on</code></td>
-<td>string</td>
-<td>A date in <code>YYYY-MM-DD</code> form. Optional.</td>
+<td data-label="Name"><code>updated_on</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states">A date in <code>YYYY-MM-DD</code> form. Optional.</td>
 </tr>
 <tr>
-<td><code>observations</code></td>
-<td>object</td>
-<td>Nested objects, down to one record per observed value. Required.</td>
+<td data-label="Name"><code>observations</code></td>
+<td data-label="Type">object</td>
+<td data-label="What the schema states">Nested objects, down to one record per observed value. Required.</td>
 </tr>
 </tbody>
 </table></div>
@@ -305,19 +305,19 @@ at one place; nothing in CREED enforces them.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>value</code></td>
-<td>string</td>
-<td>Required.</td>
+<td data-label="Name"><code>value</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states">Required.</td>
 </tr>
 <tr>
-<td><code>first_seen</code></td>
-<td>string</td>
-<td>A date in <code>YYYY-MM-DD</code> form. Required.</td>
+<td data-label="Name"><code>first_seen</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states">A date in <code>YYYY-MM-DD</code> form. Required.</td>
 </tr>
 <tr>
-<td><code>last_seen</code></td>
-<td>string</td>
-<td>A date in <code>YYYY-MM-DD</code> form. Required.</td>
+<td data-label="Name"><code>last_seen</code></td>
+<td data-label="Type">string</td>
+<td data-label="What the schema states">A date in <code>YYYY-MM-DD</code> form. Required.</td>
 </tr>
 </tbody>
 </table></div>

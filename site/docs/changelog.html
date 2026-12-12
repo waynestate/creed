@@ -8,10 +8,10 @@
 <meta name="description" content="All notable changes to this project.">
 <meta name="docs-version" content="0.1.15">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css">
-<link rel="stylesheet" href="../docs/theme/creed.css">
+<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../docs/theme/creed.css?v=fb2a73e91d">
 <link rel="alternate" type="text/markdown" href="changelog.md">
-<script src="../assets/docs.js" defer></script>
+<script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -45,6 +45,7 @@
 <h1 id="changelog"><span class="docs-heading-tail"><span>Changelog</span><a class="docs-heading-link" aria-label="Link to this section" href="#changelog">#</a></span></h1>
 <h2 id="unreleased"><span class="docs-heading-tail"><span>Unreleased</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
+<li>Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.</li>
 <li>Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between <code>stack-parts</code> markers, so it matches every other README in the stack. <code>composer stack-parts</code> rewrites it (with ADVISOR cloned beside this repo), and the new <code>stack-parts</code> CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.</li>
 <li>Site: <code>assets/stack-env.js</code> knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local <code>site/</code> folder. Until now the falcon flew every preview straight to production.</li>
 <li>Changed: PEREGRINE is out (0.1.0), so it joins the cast as a full member: its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked), and the front page's authorities list links its name to peregrine.apps.wayne.edu with its role and release instead of &quot;In development, no release yet.&quot;</li>
