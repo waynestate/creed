@@ -8,8 +8,8 @@
 <meta name="description" content="How to require waynestate/creed and develop on it, with the same commands in PowerShell and sh.">
 <meta name="docs-version" content="0.1.15">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/creed.css?v=fb2a73e91d">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/creed.css?v=14f45c185c">
 <link rel="alternate" type="text/markdown" href="install.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -47,7 +47,7 @@
 <p>CREED requires PHP <code>^8.3</code>. Its <code>composer.json</code> says so, and pins the platform to <code>8.3.0</code> so installs resolve against that floor. The reader is framework-free, so nothing else is required at runtime.</p>
 <h2 id="install-1"><span class="docs-heading-tail"><span>Install</span><a class="docs-heading-link" aria-label="Link to this section" href="#install-1">#</a></span></h2>
 <p>Add the package to your project:</p>
-<pre tabindex="0"><code class="language-sh">composer require waynestate/creed
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/creed
 </code></pre>
 <h3 id="develop-on-it">Develop on <span class="docs-heading-tail"><span>it</span><a class="docs-heading-link" aria-label="Link to this section" href="#develop-on-it">#</a></span></h3>
 <p>The same commands work in PowerShell and sh:</p>
@@ -56,20 +56,20 @@
 <li>Linux and macOS (sh): the very same three commands, <code>composer install</code>, <code>composer ci</code>, <code>composer test</code>.</li>
 </ul>
 <p>With only Docker (the same line works in PowerShell and sh):</p>
-<pre tabindex="0"><code class="language-sh">docker run --rm -v &quot;${PWD}:/app&quot; -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c &quot;composer install --no-interaction &amp;&amp; composer ci&quot;
-docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.6-cli vendor/bin/phpunit
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh <span class="hl-attribute">-c</span> <span class="hl-string">&quot;composer install --no-interaction &amp;&amp; composer ci&quot;</span>
+<span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.6-cli vendor/bin/phpunit
 </code></pre>
 <p>The whole band fits in three commands, and nobody needs a solo.</p>
 <h2 id="verify"><span class="docs-heading-tail"><span>Verify</span><a class="docs-heading-link" aria-label="Link to this section" href="#verify">#</a></span></h2>
 <p>Load the bundled policy and ask it what state a version is in:</p>
-<pre tabindex="0"><code class="language-php">use Waynestate\Creed\Policy;
-use Waynestate\Creed\State;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use</span> Waynestate\Creed\<span class="hl-type">Policy</span>;
+<span class="hl-keyword">use</span> Waynestate\Creed\<span class="hl-type">State</span>;
 
-$policy = Policy::bundled();
+<span class="hl-variable">$policy</span> = <span class="hl-type">Policy</span>::<span class="hl-function">bundled</span>();
 
-// What state is PHP 8.2 in, on this date?
-$state = $policy-&gt;stateOf('php', '8.2', new DateTimeImmutable('2026-10-27'));
-// State::Security
+<span class="hl-comment">// What state is PHP 8.2 in, on this date?</span>
+<span class="hl-variable">$state</span> = <span class="hl-variable">$policy</span>-&gt;<span class="hl-function">stateOf</span>(<span class="hl-string">'php'</span>, <span class="hl-string">'8.2'</span>, <span class="hl-keyword">new</span> <span class="hl-type">DateTimeImmutable</span>(<span class="hl-string">'2026-10-27'</span>));
+<span class="hl-comment">// State::Security</span>
 </code></pre>
 <p>Expected result: <code>State::Security</code>. The reader answers, it does not guess, so if you get a different answer, the date or the policy file is not what you think it is.</p>
 <h2 id="next-steps">Next <span class="docs-heading-tail"><span>steps</span><a class="docs-heading-link" aria-label="Link to this section" href="#next-steps">#</a></span></h2>

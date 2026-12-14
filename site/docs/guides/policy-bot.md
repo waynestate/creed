@@ -100,7 +100,7 @@ Every line the robot prints, including git's own errors, `composer ci` output an
 
 A dry run needs no token and changes nothing. It prints the outcome it would choose, the files it would commit, the merge request title and body, and the alert issues it would open:
 
-```
+```sh
 php bin/policy-bot.php run --dry-run
 php bin/policy-bot.php run --dry-run --offline tests/fixtures/feeds
 ```

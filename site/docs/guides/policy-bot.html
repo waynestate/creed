@@ -8,8 +8,8 @@
 <meta name="description" content="How the Monday policy robot refreshes policy/policy.json, runs composer ci and pushes the refresh straight to main with the job token, falls back to a merge request labeled auto-data when the gate is red, opens alert issues labeled auto-alert, how it is set up, and how to review a red week.">
 <meta name="docs-version" content="0.1.15">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/creed.css?v=fb2a73e91d">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/creed.css?v=14f45c185c">
 <link rel="alternate" type="text/markdown" href="policy-bot.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -147,8 +147,8 @@
 <aside class="docs-callout docs-callout--warning" role="note"><p class="docs-callout__label">Warning</p><p>Every line the robot prints, including git's own errors, <code>composer ci</code> output and the command echoes, passes through one mask that replaces the job token and the bot token with <code>[masked]</code>. The job token travels only in the push URL and the bot token only in the <code>PRIVATE-TOKEN</code> header. Still: keep the variable masked, and rotate the token if a job log ever shows it.</p></aside>
 <h2 id="trying-it-without-gitlab">Trying it without <span class="docs-heading-tail"><span>GitLab</span><a class="docs-heading-link" aria-label="Link to this section" href="#trying-it-without-gitlab">#</a></span></h2>
 <p>A dry run needs no token and changes nothing. It prints the outcome it would choose, the files it would commit, the merge request title and body, and the alert issues it would open:</p>
-<pre tabindex="0"><code>php bin/policy-bot.php run --dry-run
-php bin/policy-bot.php run --dry-run --offline tests/fixtures/feeds
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">php</span> bin/policy-bot.php run <span class="hl-attribute">--dry-run</span>
+<span class="hl-function">php</span> bin/policy-bot.php run <span class="hl-attribute">--dry-run --offline</span> tests/fixtures/feeds
 </code></pre>
 <p><code>--offline</code> reads saved feeds instead of fetching them; <code>tests/fixtures/feeds/</code> carries a full set. Creed Bratton ran a dry run once, at the quarry. Nobody asked what it printed.</p>
 <h2 id="related"><span class="docs-heading-tail"><span>Related</span><a class="docs-heading-link" aria-label="Link to this section" href="#related">#</a></span></h2>

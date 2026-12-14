@@ -8,8 +8,8 @@
 <meta name="description" content="How to build, test and release CREED, and where its data comes from, as printed in MAINTAINING.md.">
 <meta name="docs-version" content="0.1.15">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/creed.css?v=fb2a73e91d">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/creed.css?v=14f45c185c">
 <link rel="alternate" type="text/markdown" href="contributing.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -82,8 +82,8 @@
 </tbody>
 </table></div>
 <p>With only Docker (the same line works in PowerShell and sh):</p>
-<pre tabindex="0"><code class="language-sh">docker run --rm -v &quot;${PWD}:/app&quot; -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c &quot;composer install --no-interaction &amp;&amp; composer ci&quot;
-docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.6-cli vendor/bin/phpunit
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh <span class="hl-attribute">-c</span> <span class="hl-string">&quot;composer install --no-interaction &amp;&amp; composer ci&quot;</span>
+<span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.6-cli vendor/bin/phpunit
 </code></pre>
 <p><code>composer ci</code> runs <code>composer validate --strict</code>, the tests, the policy validator, Pint, the handbook lint, the handbook site and agent-ready freshness checks, PHPStan, <code>composer audit</code> and the docs site freshness check. On Windows, if tests fail oddly after a Docker install, delete <code>vendor/</code> and install again.</p>
 <h2 id="the-docs-site">The docs <span class="docs-heading-tail"><span>site</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-docs-site">#</a></span></h2>

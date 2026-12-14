@@ -8,8 +8,8 @@
 <meta name="description" content="What CREED is: the Wayne State App Stack Code, one policy file, one reader, and an inspector who stamps what he finds.">
 <meta name="docs-version" content="0.1.15">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/creed.css?v=fb2a73e91d">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/creed.css?v=14f45c185c">
 <link rel="alternate" type="text/markdown" href="index.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -55,18 +55,18 @@ Vue and Inertia, plus the rules every check runs against. A small
 framework-free PHP reader, <code>Waynestate\Creed\Policy</code>, answers the one question
 every tool needs: what state is this version in, on this date?</p>
 <h2 id="usage"><span class="docs-heading-tail"><span>Usage</span><a class="docs-heading-link" aria-label="Link to this section" href="#usage">#</a></span></h2>
-<pre tabindex="0"><code class="language-php">use Waynestate\Creed\Policy;
-use Waynestate\Creed\State;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use</span> Waynestate\Creed\<span class="hl-type">Policy</span>;
+<span class="hl-keyword">use</span> Waynestate\Creed\<span class="hl-type">State</span>;
 
-$policy = Policy::bundled();
+<span class="hl-variable">$policy</span> = <span class="hl-type">Policy</span>::<span class="hl-function">bundled</span>();
 
-// What state is PHP 8.2 in, on this date?
-$state = $policy-&gt;stateOf('php', '8.2', new DateTimeImmutable('2026-10-27'));
-// State::Security
+<span class="hl-comment">// What state is PHP 8.2 in, on this date?</span>
+<span class="hl-variable">$state</span> = <span class="hl-variable">$policy</span>-&gt;<span class="hl-function">stateOf</span>(<span class="hl-string">'php'</span>, <span class="hl-string">'8.2'</span>, <span class="hl-keyword">new</span> <span class="hl-type">DateTimeImmutable</span>(<span class="hl-string">'2026-10-27'</span>));
+<span class="hl-comment">// State::Security</span>
 
-// What is the oldest PHP an app may declare?
-$floor = $policy-&gt;oldestSupported('php', new DateTimeImmutable('2026-10-27'));
-// '8.2'
+<span class="hl-comment">// What is the oldest PHP an app may declare?</span>
+<span class="hl-variable">$floor</span> = <span class="hl-variable">$policy</span>-&gt;<span class="hl-function">oldestSupported</span>(<span class="hl-string">'php'</span>, <span class="hl-keyword">new</span> <span class="hl-type">DateTimeImmutable</span>(<span class="hl-string">'2026-10-27'</span>));
+<span class="hl-comment">// '8.2'</span>
 </code></pre>
 <h2 id="pick-your-path">Pick your <span class="docs-heading-tail"><span>path</span><a class="docs-heading-link" aria-label="Link to this section" href="#pick-your-path">#</a></span></h2>
 <ul>

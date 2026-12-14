@@ -8,8 +8,8 @@
 <meta name="description" content="Every command in bin/ and the exit codes it returns, from composer ci to the refresh tools and the policy robot.">
 <meta name="docs-version" content="0.1.15">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/creed.css?v=fb2a73e91d">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/creed.css?v=14f45c185c">
 <link rel="alternate" type="text/markdown" href="commands.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -278,38 +278,38 @@
 <h2 id="with-only-docker">With only <span class="docs-heading-tail"><span>Docker</span><a class="docs-heading-link" aria-label="Link to this section" href="#with-only-docker">#</a></span></h2>
 <p>The same lines work in PowerShell and sh.</p>
 <h3 id="install-and-run-every-check">Install and run every <span class="docs-heading-tail"><span>check</span><a class="docs-heading-link" aria-label="Link to this section" href="#install-and-run-every-check">#</a></span></h3>
-<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh">docker run --rm -v &quot;${PWD}:/app&quot; -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c &quot;composer install --no-interaction &amp;&amp; composer ci&quot;
-docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.6-cli vendor/bin/phpunit
+<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh <span class="hl-attribute">-c</span> <span class="hl-string">&quot;composer install --no-interaction &amp;&amp; composer ci&quot;</span>
+<span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.6-cli vendor/bin/phpunit
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">docker run --rm -v &quot;${PWD}:/app&quot; -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c &quot;composer install --no-interaction &amp;&amp; composer ci&quot;
-docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.6-cli vendor/bin/phpunit
+<div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">docker run --rm -v <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> -w /app composer:<span class="hl-constant">2.11</span>.<span class="hl-constant">1</span><span class="hl-variable">@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0</span> sh -c <span class="hl-string">&quot;composer install --no-interaction &amp;&amp; composer ci&quot;</span>
+docker run --rm -v <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> -w /app php:<span class="hl-constant">8.6</span>-cli vendor/bin/phpunit
 </code></pre></div></div>
 <h3 id="run-the-test-suite">Run the test <span class="docs-heading-tail"><span>suite</span><a class="docs-heading-link" aria-label="Link to this section" href="#run-the-test-suite">#</a></span></h3>
 <p>No PHP on the machine? Fine. Docker runs the suite:</p>
-<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh">docker run --rm -v &quot;${PWD}:/app&quot; -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 composer install --no-interaction
-docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.4-cli vendor/bin/phpunit
-docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.3-cli vendor/bin/phpunit
+<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 composer install <span class="hl-attribute">--no-interaction</span>
+<span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.4-cli vendor/bin/phpunit
+<span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.3-cli vendor/bin/phpunit
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">docker run --rm -v &quot;${PWD}:/app&quot; -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 composer install --no-interaction
-docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.4-cli vendor/bin/phpunit
-docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.3-cli vendor/bin/phpunit
+<div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">docker run --rm -v <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> -w /app composer:<span class="hl-constant">2.11</span>.<span class="hl-constant">1</span><span class="hl-variable">@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0</span> composer install --no-interaction
+docker run --rm -v <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> -w /app php:<span class="hl-constant">8.4</span>-cli vendor/bin/phpunit
+docker run --rm -v <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> -w /app php:<span class="hl-constant">8.3</span>-cli vendor/bin/phpunit
 </code></pre></div></div>
 <h3 id="validate-the-policy-against-its-schema">Validate the policy against its <span class="docs-heading-tail"><span>schema</span><a class="docs-heading-link" aria-label="Link to this section" href="#validate-the-policy-against-its-schema">#</a></span></h3>
-<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh">docker run --rm -v &quot;${PWD}:/app&quot; -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 composer validate-policy
+<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 composer validate-policy
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">docker run --rm -v &quot;${PWD}:/app&quot; -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 composer validate-policy
+<div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">docker run --rm -v <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> -w /app composer:<span class="hl-constant">2.11</span>.<span class="hl-constant">1</span><span class="hl-variable">@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0</span> composer validate-policy
 </code></pre></div></div>
 <h3 id="probe-mysql-5-6">Probe MySQL <span class="docs-heading-tail"><span>5.6</span><a class="docs-heading-link" aria-label="Link to this section" href="#probe-mysql-5-6">#</a></span></h3>
 <p>Starts <code>mysql:5.6.51</code> (amd64 only; Apple Silicon runs it under emulation), runs the probes in the databases chapter, and removes the server again:</p>
-<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh">sh scripts/mysql56-probe.sh
+<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">sh</span> scripts/mysql56-probe.sh
 </code></pre></div>
 <div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">.\scripts\mysql56-probe.ps1
 </code></pre></div></div>
 <h3 id="probe-mysql-8-4">Probe MySQL <span class="docs-heading-tail"><span>8.4</span><a class="docs-heading-link" aria-label="Link to this section" href="#probe-mysql-8-4">#</a></span></h3>
 <p>The same probes on <code>mysql:8.4.13</code> (multi-arch), each judged against the answer 8.4 gives: the proof behind the chapter's &quot;Moving to 8.4&quot; section.</p>
-<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh">sh scripts/mysql56-probe.sh 8.4
+<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">sh</span> scripts/mysql56-probe.sh <span class="hl-constant">8.4</span>
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">.\scripts\mysql56-probe.ps1 -Server 8.4
+<div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">.\scripts\mysql56-probe.ps1 -Server <span class="hl-constant">8.4</span>
 </code></pre></div></div>
 <h2 id="related"><span class="docs-heading-tail"><span>Related</span><a class="docs-heading-link" aria-label="Link to this section" href="#related">#</a></span></h2>
 <ul>

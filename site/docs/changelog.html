@@ -8,8 +8,8 @@
 <meta name="description" content="All notable changes to this project.">
 <meta name="docs-version" content="0.1.15">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/creed.css?v=fb2a73e91d">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/creed.css?v=14f45c185c">
 <link rel="alternate" type="text/markdown" href="changelog.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -45,6 +45,7 @@
 <h1 id="changelog"><span class="docs-heading-tail"><span>Changelog</span><a class="docs-heading-link" aria-label="Link to this section" href="#changelog">#</a></span></h1>
 <h2 id="unreleased"><span class="docs-heading-tail"><span>Unreleased</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
+<li>Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The one untagged block that was plainly a shell command is now tagged, so it colors too; sample output stays untagged.</li>
 <li>Docs: git.wayne.edu's GitLab version is now 19.6.3 (was 19.5.1); the patch routine is still unpublished (E-12)</li>
 <li>Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.</li>
 <li>Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between <code>stack-parts</code> markers, so it matches every other README in the stack. <code>composer stack-parts</code> rewrites it (with ADVISOR cloned beside this repo), and the new <code>stack-parts</code> CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.</li>
@@ -491,8 +492,8 @@ are never refused), while a version between listed lines still throws.</li>
 <li><code>bin/refresh-patches.php</code> reads the endoflife.date Vue feed and proposes new
 Vue lines (a current line, or EOL dates) alongside the patch refresh.</li>
 <li>The README's reader example is now a test: <code>tests/ReadmeTest.php</code> runs every
-<pre tabindex="0"><code class="language-php">values printed beside it. A snippet that cannot run as-is is skipped with a
-`&lt;!-- readme-test: skip --&gt;` comment.
+<pre tabindex="0"><code class="language-php"><span class="hl-constant">values printed beside it</span>. <span class="hl-constant">A snippet that cannot run</span> as-<span class="hl-constant">is is skipped with a</span>
+<span class="hl-string">`&lt;!-- readme-test: skip --&gt;`</span> <span class="hl-constant">comment</span>.
 </code></pre>
 </li>
 <li>The handbook is now linted for RFC 2119 capitalization. <code>src/HandbookLinter.php</code>

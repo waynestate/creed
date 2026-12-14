@@ -8,8 +8,8 @@
 <meta name="description" content="The framework x PHP matrix CREED runs itself: each Laravel, CakePHP and Slim major&#039;s official skeleton, created, tested and served on every PHP line its newest release allows, with the results in data/framework-php-tests.json.">
 <meta name="docs-version" content="0.1.15">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/creed.css?v=fb2a73e91d">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/creed.css?v=14f45c185c">
 <link rel="alternate" type="text/markdown" href="framework-php-tests.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -241,11 +241,11 @@ have not passed shows as announced, not passed. The page reads this file from th
 <a rel="noopener" href="https://git.wayne.edu/enterprise-apps/creed/-/blob/main/data/framework-php-tests.json"><code>data/framework-php-tests.json</code></a>.</p>
 <h2 id="running-it-again">Running it <span class="docs-heading-tail"><span>again</span><a class="docs-heading-link" aria-label="Link to this section" href="#running-it-again">#</a></span></h2>
 <p>The matrix needs Docker and nothing else on the computer.</p>
-<pre tabindex="0"><code class="language-powershell">scripts\framework-matrix.ps1                      # every cell (Windows, Docker Desktop)
-scripts\framework-matrix.ps1 -Php 8.6 -Framework laravel-13
+<pre tabindex="0"><code class="language-powershell">scripts\framework-matrix.ps1                      <span class="hl-comment"># every cell (Windows, Docker Desktop)</span>
+scripts\framework-matrix.ps1 -Php <span class="hl-constant">8.6</span> -Framework laravel-<span class="hl-constant">13</span>
 </code></pre>
-<pre tabindex="0"><code class="language-sh">scripts/framework-matrix.sh                       # every cell (Linux, macOS)
-scripts/framework-matrix.sh --php 8.6 --framework laravel-13
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">scripts/framework-matrix.sh</span>                       <span class="hl-comment"># every cell (Linux, macOS)</span>
+<span class="hl-function">scripts/framework-matrix.sh</span> <span class="hl-attribute">--php</span> <span class="hl-constant">8.6</span> <span class="hl-attribute">--framework</span> laravel-13
 </code></pre>
 <p>The script builds one image per PHP line (<code>creed-matrix-php&lt;line&gt;</code>) from the official <code>php:&lt;line&gt;-cli</code> image, pinned
 by the digest it just pulled, with the extensions the skeletons need (intl, mbstring, zip, pdo_mysql) and an ini that
