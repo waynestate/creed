@@ -744,7 +744,7 @@ merge request approval, pipeline execution, vulnerability management, dependency
 not depend on them. Pipeline secret detection is listed for
 Free, Premium and Ultimate, but its findings in merge request reports and the vulnerability report are Ultimate only. GitLab
 accessibility testing (Pa11y) is listed for Free, Premium and Ultimate. git.wayne.edu, the home of every stack repo, runs
-GitLab 19.5.1 Community Edition, which is the Free tier.
+GitLab 19.6.3 Community Edition, read 2026-12-14, which is the Free tier.
 
 Why: a gate that needs a license the instance may not have is a gate that never runs.
 
@@ -755,8 +755,8 @@ Sources: [GitLab dependency scanning](https://docs.gitlab.com/user/application_s
 [secret push protection](https://docs.gitlab.com/user/application_security/secret_detection/secret_push_protection/).
 
 How the stack holds it: `Documented`. The rule is written in `handbook/code.md`: the stack's GitLab instances run the
-Free tier, so nothing relies on GitLab SAST. git.wayne.edu runs GitLab 19.5.1 Community Edition (the Free tier). The
-six components CREED uses run PHPUnit (`php-test`), `composer audit` (`composer-audit`), Gitleaks
+Free tier, so nothing relies on GitLab SAST. git.wayne.edu runs GitLab 19.6.3 Community Edition (the Free tier), read
+2026-12-14. The six components CREED uses run PHPUnit (`php-test`), `composer audit` (`composer-audit`), Gitleaks
 (`secret-detection`), PROCTOR (`proctor`), axe-core in Playwright (`a11y`) and a MySQL 5.6.51 service
 (`mysql56-migrate`), not a GitLab scanner (Preflight 0.15.0, the pin in `.gitlab-ci.yml`), so they fit it.
 
@@ -811,9 +811,10 @@ Sources: [BleepingComputer on CVE-2026-110264](https://www.bleepingcomputer.com/
 [GitLab releases](https://docs.gitlab.com/releases/patches/).
 
 How the stack holds it: `Documented`. The patch level is no longer unknown to the guides: PROCTOR's best practices
-record that the stack's own instances run GitLab 19.5.1 CE, next to the 18.7 floor (proctor BEST_PRACTICES.md:855-859,
-added 2026-11-07), and 19.5.1 is among the releases the BleepingComputer report names as fixing CVE-2026-110264 (a
-secondary source, as before). It stays out of reach of the code: PROCTOR cannot see the server version (proctor
+record that the stack's own instances run GitLab 19.6.3 CE, read 2026-12-14, next to the 18.7 floor (proctor
+BEST_PRACTICES.md:855-859, added 2026-11-07), and 19.5.1 is among the releases the BleepingComputer report names as
+fixing CVE-2026-110264 (a secondary source, as before); 19.6.3 is later than it. It stays out of reach of the code:
+PROCTOR cannot see the server version (proctor
 BEST_PRACTICES.md:871-873), no check reads it, and the runners' patch level is still not stated (CREED
 handbook/ci.md names the instance runner but not its patch level). Listed so that the owners of the instance see it, and
 so the line gets re-checked when a patch release lands.
@@ -1206,8 +1207,8 @@ Added in the second pass (2026-10-27):
 23. Done: Preflight 0.9.0 has the `npm-audit` component (`audit_level`, default `high`), and
     `handbook/dependencies.md` writes the severity word map between Composer and npm (practice 41).
     `ignore-scripts` and `min-release-age` are set by Squire's release script and the Vue `.npmrc`.
-24. Done: git.wayne.edu, the home of every stack repo, runs GitLab 19.5.1 Community Edition, the Free tier (the rule is
-    written in `handbook/code.md`; practice 42).
+24. Done: git.wayne.edu, the home of every stack repo, runs GitLab 19.6.3 Community Edition, the Free tier, read
+    2026-12-14 (the rule is written in `handbook/code.md`; practice 42).
 25. Partly done: PROCTOR 0.7.0's `app-key` warns on a committed `.env` or `APP_KEY` and the cookie session driver, on
     every OS (practice 43). The secrets chapter names the check; the general secret scan is item 10.
 26. Partly done: `images.docker` is filled for PHP 8.3 to 8.6 and the rebuild rule is in `handbook/versions.md`;

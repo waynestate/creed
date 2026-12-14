@@ -28,9 +28,10 @@ These are numbers the stack's maintainers choose. CREED ships the data model, so
    a given WSU unit is for WSU's counsel and accessibility office. Changes: the chapter names the dates and the level
    they require.
 2. **git.wayne.edu's GitLab patch level and routine** (practice 45, backlog item 27, front page E-12). git.wayne.edu
-   runs GitLab 19.5.1 Community Edition, read from the instance itself. Its owners have not published a patch routine.
-   Meanwhile CREED treats the CI host as part of the supply chain and says nothing about its schedule. Changes: a
-   published patch level and routine, which practice 45 can then cite.
+   runs GitLab 19.6.3 Community Edition, read from the instance itself on 2026-12-14, up from the 2026-10-28 reading,
+   so it is being patched. Its owners have not published a patch routine. Meanwhile CREED treats the CI host as part
+   of the supply chain and says nothing about its schedule. Changes: a published patch level and routine, which
+   practice 45 can then cite.
 3. **When the platform adds a PHP image, and how it retires one** (practices 44 and 48, backlog items 26 and 30, front
    page E-13). `images.docker` is filled for PHP 8.3 to 8.6; `images.citadel` waits for Citadel's image names, and no
    target says how soon a new PHP image arrives or how much notice comes before one is dropped. Changes: Citadel's
