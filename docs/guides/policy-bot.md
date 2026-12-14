@@ -95,7 +95,7 @@ The robot also reads GitLab's predefined variables (listed in [Configuration](..
 
 A dry run needs no token and changes nothing. It prints the outcome it would choose, the files it would commit, the merge request title and body, and the alert issues it would open:
 
-```
+```sh
 php bin/policy-bot.php run --dry-run
 php bin/policy-bot.php run --dry-run --offline tests/fixtures/feeds
 ```
