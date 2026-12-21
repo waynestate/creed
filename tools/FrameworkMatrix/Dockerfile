@@ -6,11 +6,11 @@
 # Composer, Composer itself, and an ini that shows every deprecation, warning and notice
 # on stderr. Nothing else: the matrix tests the frameworks on PHP as it ships, not on a
 # PHP we tuned for them.
-ARG BASE=php:8.6-cli@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13
+ARG BASE=php:8.6-cli@sha256:e07e7ea88a64660705bd6e63c6d2386d56fa8bc969e3d3be1eb2702e287c7903
 FROM ${BASE}
 
 COPY --from=docker.io/mlocati/php-extension-installer:2.13.4@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de /usr/bin/install-php-extensions /usr/local/bin/
-COPY --from=docker.io/library/composer:2.11.3@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f /usr/bin/composer /usr/local/bin/composer
+COPY --from=docker.io/library/composer:2.11.4@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e /usr/bin/composer /usr/local/bin/composer
 
 ARG EXTENSIONS="intl mbstring zip pdo_mysql"
 # An end-of-life line's Debian (bullseye under php:8.0) leaves deb.debian.org for
