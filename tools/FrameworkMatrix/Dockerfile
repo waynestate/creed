@@ -6,7 +6,7 @@
 # Composer, Composer itself, and an ini that shows every deprecation, warning and notice
 # on stderr. Nothing else: the matrix tests the frameworks on PHP as it ships, not on a
 # PHP we tuned for them.
-ARG BASE=php:8.6-cli@sha256:e07e7ea88a64660705bd6e63c6d2386d56fa8bc969e3d3be1eb2702e287c7903
+ARG BASE=php:8.6-cli@sha256:a0db6ef9e38b73a8f87ea30c1797bbb7425f4213488c98d43a25d989916b0a50
 FROM ${BASE}
 
 COPY --from=docker.io/mlocati/php-extension-installer:2.13.4@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de /usr/bin/install-php-extensions /usr/local/bin/
